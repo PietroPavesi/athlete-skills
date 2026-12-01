@@ -1,0 +1,142 @@
+/* VOICE occasion, a calm product landing page for athletes
+   IDEA a race-day timing printout: bib numbers, split sheets, lane colours
+   PICTURE the answer an athlete gets back: a split chart with the findings written beside it
+   COLOUR white ground, ink #15110e, track red #d83a22 in full-width fields, lane blue #2f5dd6, pale tartan #fbe3dc
+   TYPE Barlow Condensed 700 for display, Barlow for text
+   LAYOUT laptop: title band across the top, answer card full width beneath; phone: title, card, sport list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16110f);
+--ink:light-dark(#15110e,#f6eee9);
+--soft:light-dark(#5e5650,#c2b6ae);
+--line:light-dark(#e6dfda,#3a302b);
+--red:light-dark(#d83a22,#ff6a4d);
+--redfield:light-dark(#d83a22,#9e2a17);
+--onred:#fff;
+--blue:light-dark(#2f5dd6,#8fb0ff);
+--tint:light-dark(#fbe3dc,#2a1a15);
+--card:light-dark(#ffffff,#1f1815)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:26px}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.red{background:var(--redfield);color:var(--onred)}
+.tint{background:var(--tint)}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font:700 26px/1 "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red)}
+.nav nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--soft)}
+.nav nav a:hover{color:var(--ink)}
+/* hero */
+.hero{display:grid;gap:28px}
+.lede{font-size:clamp(19px,2vw,23px);max-width:40em;color:var(--soft)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.red .btn{border-color:#fff;color:#fff}
+.red .btn.solid{background:#fff;color:#15110e}
+/* answer card (the picture) */
+.answer{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.answer .chart{padding:24px;border-right:1px solid var(--line)}
+.answer .says{padding:24px;background:var(--tint)}
+.cap{font-size:14px;color:var(--soft);margin:0 0 14px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr) max-content;align-items:center;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.bar b{height:26px;border-radius:4px;background:var(--blue);display:block}
+.bar.rest b{background:var(--line)}
+.bar.hi b{background:var(--red)}
+.says ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.says li{border-left:3px solid var(--red);padding-left:12px}
+.says strong{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* rows of sports under hero */
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rows a{display:block;text-decoration:none;padding:14px 16px;border-top:3px solid var(--ink)}
+.rows a:hover{border-color:var(--red)}
+.rows b{font:700 24px/1 "Barlow Condensed",sans-serif;display:block}
+.rows span{color:var(--soft);font-size:15px}
+/* philosophy */
+.manifesto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.big{font:700 clamp(40px,6vw,76px)/1 "Barlow Condensed",sans-serif;margin:0}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.principles h3{font-size:24px;margin-bottom:6px}
+.principles p{margin:0;opacity:.92}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--card);min-height:220px}
+a.card:hover{border-color:var(--red);transform:translateY(-2px);transition:transform .15s}
+.card .bib{font:700 15px/1 "Barlow Condensed",sans-serif;display:flex;justify-content:space-between;color:var(--soft)}
+.card h3{font-size:34px}
+.card p{color:var(--soft);margin:0;font-size:16px}
+.card .go{margin-top:auto;font-weight:600;color:var(--red)}
+.card.planned{background:transparent;border-style:dashed}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.tag.live{background:var(--red);color:#fff}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding-top:12px}
+.steps h3{font-size:24px;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft)}
+/* sport pages */
+.crumb{font-size:15px;color:var(--soft);margin-bottom:14px}
+.crumb a{color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.skills{display:grid;gap:0;border-top:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8em;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.skill code{font:600 16px/1.3 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.skill p{margin:0;color:var(--soft)}
+.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.inputs div{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.inputs h3{font-size:22px;margin-bottom:6px}
+.inputs p{margin:0;color:var(--soft);font-size:16px}
+.prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prompt{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.prompt button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+.prompt button:hover{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--soft)}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+/* segment strip for the race page */
+.strip{display:flex;gap:3px;height:190px;align-items:flex-end}
+.strip span{display:block;border-radius:3px 3px 0 0;flex:1 1 0;background:var(--blue)}
+.strip span.st{background:var(--red)}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--soft);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* profile for cycling */
+.profile{position:relative;height:200px}
+.profile svg{position:absolute;inset:0;width:100%;height:100%}
+/* footer */
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:24px}
+footer h3{font-size:20px;margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none;color:var(--soft)}
+footer a:hover{color:var(--ink)}
+footer .small{font-size:14px;color:var(--soft)}
+.mt{margin-top:28px}
+@media(max-width:900px){.manifesto,.split{grid-template-columns:minmax(0,1fr)}.steps,.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.answer{grid-template-columns:minmax(0,1fr)}.answer .chart{border-right:0;border-bottom:1px solid var(--line)}.cards,.rows,.prompts{grid-template-columns:minmax(0,1fr)}.skill{grid-template-columns:minmax(0,1fr) max-content}.skill p{grid-column:1/-1}}
+@media(max-width:600px){.principles,.steps,.inputs{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 8px 8px 0}.nav nav{gap:12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.card:hover{transform:none}}
+.skill .tag,.bib .tag{justify-self:start;align-self:center}
+.cmdlabel{margin:14px 0 6px;font-weight:600}
+.prompt.cmd{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.35);color:#fff}
+.prompt.cmd span{font:14px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.prompt.cmd button{border-color:#fff;color:#fff}
+.prompt.cmd button:hover{background:#fff;color:#15110e}

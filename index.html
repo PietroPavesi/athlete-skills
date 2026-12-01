@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Athlete Skills sport skills</title>
+<meta name="description" content="Open-source sport skills that help AI assistants analyse your own training data: scripts compute the numbers, the assistant explains them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><i></i>Athlete Skills</a>
+  <nav><a href="#sports">Sports</a><a href="#how">How it works</a><a href="#why">Why</a><a href="https://github.com/PietroPavesi/athlete-skills">GitHub</a></nav>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap hero">
+  <h1>Your training data,<br>explained.</h1>
+  <p class="lede">Athlete Skills is a free, open-source library of sport skills for AI assistants. Share a watch file, your Strava, a screenshot or a few lines of text. Small scripts compute the numbers. Your assistant tells you what they mean.</p>
+  <div class="ctas"><a class="btn solid" href="#sports">Pick your sport</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills">See the code on GitHub</a></div>
+
+  <div class="answer" aria-label="Example of an interval session analysed with Athlete Skills: Running">
+    <div class="chart">
+      <p class="cap">Tuesday intervals, 6 x 800 m. Time per km for each rep (bars start at 3:30)</p>
+      <div class="bars" id="reps"></div>
+    </div>
+    <div class="says">
+      <p class="cap">What your assistant tells you</p>
+      <ul>
+        <li><strong>6 work reps found</strong>About 3 minutes each, with 90-second jogs between them.</li>
+        <li><strong>3:45 to 3:52 per km</strong>The last rep was 3.0% slower than the first, but the spread was small (1.1%).</li>
+        <li><strong>Heart rate came back 24 to 31 bpm</strong>in each recovery, about the same every time.</li>
+      </ul>
+      <p class="note">Example output from a synthetic test file.</p>
+    </div>
+  </div>
+
+  <div class="rows">
+    <a href="running/index.html"><b>Running</b><span>Splits, intervals, pacing, heart-rate drift, load</span></a>
+    <a href="cycling/index.html"><b>Cycling</b><span>Climbs, power, FTP estimate, coasting, cadence</span></a>
+    <a href="hyrox-format/index.html"><b>Hyrox-format racing</b><span>Runs, stations, Roxzone, fade, progress</span></a>
+  </div>
+</div></section>
+
+<section class="band red" id="why"><div class="wrap manifesto">
+  <p class="big">Scripts compute.<br>AI explains.</p>
+  <div class="principles">
+    <div><h3>Numbers you can trust</h3><p>Every pace, split and watt comes from code that gives the same answer every time. The assistant never guesses a number it can calculate.</p></div>
+    <div><h3>Your data, your questions</h3><p>Made for one athlete looking at their own training. Not a coaching platform, not a leaderboard.</p></div>
+    <div><h3>Any input</h3><p>Watch files, Strava, screenshots, photos of a treadmill screen or a results page, or splits typed as text.</p></div>
+    <div><h3>Works where you already are</h3><p>Built on the open Agent Skills format. Use it in Claude today, and in other assistants that support Agent Skills or can run Python.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="sports"><div class="wrap">
+  <h2>One repository per sport</h2>
+  <p class="lede">Each sport has its own set of skills, its own page and its own GitHub repository. Start with the one you train for.</p>
+  <div class="cards">
+    <a class="card" href="running/index.html"><div class="bib"><span>01 Running</span><span class="tag live">Early release</span></div><h3>Running</h3><p>Session review, interval detection, training load and a threshold pace estimate.</p><span class="go">Open running</span></a>
+    <a class="card" href="cycling/index.html"><div class="bib"><span>02 Cycling</span><span class="tag live">Early release</span></div><h3>Cycling</h3><p>Ride review, climb analysis and your power profile, with an FTP estimate.</p><span class="go">Open cycling</span></a>
+    <a class="card" href="hyrox-format/index.html"><div class="bib"><span>03 Racing</span><span class="tag live">Early release</span></div><h3>Hyrox-format</h3><p>Race review and progress across sims: every run, station and Roxzone.</p><span class="go">Open Hyrox-format</span></a>
+    <div class="card planned"><div class="bib"><span>Swimming</span><span class="tag">Planned</span></div><h3>Swimming</h3><p>Pool lengths, stroke, sets and rest, efficiency per length. Open water next.</p></div>
+    <div class="card planned"><div class="bib"><span>Triathlon</span><span class="tag">Planned</span></div><h3>Triathlon</h3><p>Automatic split of swim, T1, bike, T2 and run from one file.</p></div>
+    <div class="card planned"><div class="bib"><span>Strength</span><span class="tag">Planned</span></div><h3>Strength</h3><p>Exercises, sets, reps, rest and slowing reps, from a file or your notes.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><h3>1. Add the skill</h3><p>One command in Claude Code, a plugin marketplace in the Claude apps, or <code>npx skills add</code> for other agents. Each sport page has the line to copy.</p></div>
+    <div><h3>2. Share your session</h3><p>A file, your Strava, a screenshot or plain text. Values read from images are shown to you to confirm first.</p></div>
+    <div><h3>3. Scripts do the maths</h3><p>Parsing, cleaning and every metric run as Python in the assistant's sandbox. Nothing is sent anywhere else.</p></div>
+    <div><h3>4. Ask what you want to know</h3><p>"Did I start too fast?" "Which station cost me most?" You get the answer and where each number came from.</p></div>
+  </div>
+</div></section>
+
+<section class="band red"><div class="wrap">
+  <h2>Free and open source</h2>
+  <p class="lede" style="color:#fff">Read the methods, check the maths, add your sport. Training insight only, never medical advice.</p>
+  <div class="ctas"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills">Browse the repositories</a><a class="btn" href="running/index.html#install">How to install</a></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><a class="brand" href="index.html"><i></i>Athlete Skills</a><p class="small mt">Sport skills for AI assistants. Independent project. Not affiliated with Strava, HYROX or any assistant provider.</p></div>
+  <div><h3>Sports</h3><ul><li><a href="running/index.html">Running</a></li><li><a href="cycling/index.html">Cycling</a></li><li><a href="hyrox-format/index.html">Hyrox-format</a></li></ul></div>
+  <div><h3>Code</h3><ul><li><a href="https://github.com/PietroPavesi/athlete-skills-running">athlete-skills-running</a></li><li><a href="https://github.com/PietroPavesi/athlete-skills-cycling">athlete-skills-cycling</a></li><li><a href="https://github.com/PietroPavesi/athlete-skills-hyrox-format">athlete-skills-hyrox-format</a></li></ul></div>
+  <div><h3>About</h3><ul><li><a href="https://agentskills.io">Agent Skills format</a></li><li><a href="https://www.strava.com/legal/api">Strava API terms</a></li></ul></div>
+</div></footer>
+<script>
+{
+  const reps=[225,226,228,229,232,232];
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+  const slowest=Math.max(...reps);
+  document.getElementById('reps').innerHTML=reps.map((p,i)=>
+    `<div class="bar${p===slowest?' hi':''}"><span>Rep ${i+1}</span><b style="width:${((p-210)/30*100).toFixed(1)}%"></b><span>${fmt(p)}/km</span></div>`).join('');
+}
+</script>
+</body>
+</html>
