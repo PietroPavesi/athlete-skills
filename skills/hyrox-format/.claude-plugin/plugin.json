@@ -1,0 +1,12 @@
+{
+  "name": "hyrox-format",
+  "description": "Hyrox-format race skills for your own data: race review, sim progress, race pacing plan, station sessions.",
+  "version": "0.3.0",
+  "author": {
+    "name": "PietroPavesi"
+  },
+  "homepage": "https://pietropavesi.github.io/athlete-skills/hyrox-format/",
+  "repository": "https://github.com/PietroPavesi/athlete-skills",
+  "license": "MIT",
+  "skills": "./"
+}

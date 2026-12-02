@@ -30,8 +30,8 @@ FOOT = """</main>
 <footer class="band"><div class="wrap">
   <div><a class="brand" href="../index.html"><i></i>Athlete Skills</a><p class="small mt">Sport skills for AI assistants. Independent project. Not affiliated with Strava, HYROX or any assistant provider.</p></div>
   <div><h3>Sports</h3><ul><li><a href="../running/index.html">Running</a></li><li><a href="../cycling/index.html">Cycling</a></li><li><a href="../hyrox-format/index.html">Hyrox-format</a></li></ul></div>
-  <div><h3>Code</h3><ul><li><a href="{gh}/athlete-skills-running">athlete-skills-running</a></li><li><a href="{gh}/athlete-skills-cycling">athlete-skills-cycling</a></li><li><a href="{gh}/athlete-skills-hyrox-format">athlete-skills-hyrox-format</a></li></ul></div>
-  <div><h3>About</h3><ul><li><a href="https://agentskills.io">Agent Skills format</a></li><li><a href="https://www.strava.com/legal/api">Strava API terms</a></li><li><a href="{gh}/athlete-skills/blob/main/LICENSE">MIT licence</a></li></ul></div>
+  <div><h3>Code</h3><ul><li><a href="{gh}/athlete-skills">GitHub repository</a></li><li><a href="{gh}/athlete-skills/releases/latest">Latest release</a></li><li><a href="{gh}/athlete-skills/blob/main/LICENSE">MIT licence</a></li></ul></div>
+  <div><h3>About</h3><ul><li><a href="https://agentskills.io">Agent Skills format</a></li><li><a href="https://www.strava.com/legal/api">Strava API terms</a></li></ul></div>
 </div></footer>
 <script>
 {{
@@ -46,6 +46,66 @@ FOOT = """</main>
 </html>
 """
 
+F, S, P, T = "Files", "Strava", "Screenshots and photos", "Text"
+DETAILS = {
+ "running": [
+  ("running-session-review", "Session review", "Everything about one run: how the splits went, how even your pacing was, how hilly it was in effort terms, and whether your heart rate drifted on a steady run.",
+   "Here's this morning's run. How did it go?",
+   ["Splits per km or mile, moving vs elapsed time", "Pacing score and grade-adjusted pace on hills", "Heart-rate drift (aerobic decoupling) on steady runs", "Best efforts inside the run, cadence, zones if you give your max HR"], [F, S, P, T]),
+  ("running-intervals", "Intervals and plan vs actual", "Finds your reps and recoveries automatically, then shows how consistent they were. Tell it the workout you planned and it checks every step against its target.",
+   "Plan was 6x(800m @3:45/km, 90s jog). Did I hit it?",
+   ["Each rep's time, pace and heart rate", "Consistency and fade from first to last rep", "Heart-rate recovery between reps", "Each planned step marked on target, faster or slower"], [F, S, P, T]),
+  ("running-training-load", "Training load", "Looks across weeks of running to show whether your volume and load are building steadily, jumping, or dropping.",
+   "Using my last 8 weeks on Strava, is my load building too fast?",
+   ["Weekly distance, time, longest run and load", "Last 7 days vs your 4-week average", "Monotony (how similar your days are)", "Pace and efficiency trends over time"], [F, S, P, T]),
+  ("running-threshold", "Threshold pace", "Estimates the pace you could hold for roughly 30 to 60 minutes, from hard efforts in your files or from two or more recent race results.",
+   "I ran 5k in 20:10 and 10k in 42:30. What's my threshold pace?",
+   ["Critical speed from your best 3- and 12-minute efforts", "Critical speed and D' from race results, with how well each fits", "VDOT and a 60-minute race pace for reference", "Says so when the data has no hard efforts"], [F, S, T]),
+  ("running-race-review", "Race review", "Shows where a race was won or lost: at each split, how far ahead or behind an even run at your goal pace you were, and how pace and heart rate changed by quarter.",
+   "Here's my half marathon. I wanted 1:45. Where did it go wrong?",
+   ["Finish time vs goal", "Time ahead or behind goal pace at every split", "First vs second half, pace and heart rate by quarter", "Fade, fastest and slowest split, time stopped"], [F, S, P, T]),
+  ("running-calculators", "Calculators", "Quick what-if numbers with published formulas, each named in the answer.",
+   "If I can run 10k in 42:30, what could I run for a half?",
+   ["Pace and speed conversion, finish times", "Race prediction (Riegel), critical speed, VDOT", "Heart-rate zones (max or heart-rate reserve)", "Pace-based training stress, sweat rate"], [T]),
+ ],
+ "cycling": [
+  ("ride-review", "Ride review", "The whole ride at a glance: where the time went on climbs, flats and descents, how much you pedalled vs coasted, and your cadence.",
+   "Here's my Sunday ride. How did it go?",
+   ["Distance, moving time, speed, elevation", "Time and effort on climbs, flats and descents", "Coasting vs pedalling, cadence", "Variability of your power, with a power meter"], [F, S, P, T]),
+  ("climb-analysis", "Climb analysis", "Finds every climb in a ride and shows how you paced it. Give it several rides on the same roads and it compares the same climbs over time.",
+   "Did I start the long climb too hard?",
+   ["Each climb's length, gain, average and max grade", "Time, VAM, power and W/kg", "First-half vs second-half power", "The same climbs compared across rides"], [F, S]),
+  ("power-profile", "Power profile", "Your best power for every duration in a ride, an FTP estimate, and how hard the ride was relative to your FTP.",
+   "What's my FTP estimate from this ride, and how long was I in each zone?",
+   ["Best power from 5 seconds to 60 minutes", "FTP estimate from your best 20 minutes", "Normalized Power, intensity factor, TSS", "Time in Coggan power zones"], [F, S, P]),
+  ("cycling-training-load", "Training load", "Tracks fitness, fatigue and form over weeks, so you can see whether you're building, carrying fatigue or fresh for an event.",
+   "With FTP 250, am I fresh for Sunday's race?",
+   ["TSS per ride and per week", "Fitness (42-day) and fatigue (7-day) load", "Form: fitness minus fatigue", "Ramp rate: how fast fitness is building"], [F, S, P, T]),
+  ("indoor-workout-check", "Indoor workout check", "Lays your planned workout over what you actually rode, step by step, and shows whether you held each target.",
+   "Plan was 4x(5:00 @280W, 3:00 @140W). Did I hold it?",
+   ["Each step's target vs actual power or heart rate", "Time in the target range for each step", "Steps on target out of the total", "Fade across the hard efforts"], [F, S, P, T]),
+  ("cycling-calculators", "Calculators", "Quick cycling numbers with published formulas, each named in the answer.",
+   "My 20-minute test was 270 W at 72 kg. What are my zones?",
+   ["FTP from a 20-minute, 8-minute, 60-minute or ramp test", "Coggan power zones with W/kg", "TSS from duration, Normalized Power and FTP", "Speed conversion, sweat rate"], [T]),
+ ],
+ "hyrox-format": [
+  ("hyrox-race-review", "Race review", "Breaks a race or sim into every run, station and Roxzone, shows how your runs faded, and which stations cost you most on the next run.",
+   "Here's my results page. Where did I lose the most time?",
+   ["Time and share for running, stations and Roxzone", "Run pace, SkiErg and row per 500 m, wall-ball rate", "Run fade from Run 1 to Run 8", "Which stations slowed the next run, gaps to your targets"], [F, S, P, T]),
+  ("hyrox-sim-progress", "Sim progress", "Compares any number of your races and sims segment by segment, oldest first.",
+   "Compare my three sims from this autumn. What improved?",
+   ["Every segment side by side, with the change", "Biggest improvements and least improved", "Run fade per race", "Warnings when races were recorded differently"], [F, S, P, T]),
+  ("hyrox-race-pacing-plan", "Race pacing plan", "Turns your goal time into target splits and checkpoints, using your own past races' proportions instead of other people's averages.",
+   "I want to go under 1:20. What splits should I aim for?",
+   ["A target for every run, station and Roxzone", "Run pace, SkiErg and row pace, wall-ball rate", "Cumulative checkpoints for your watch or wristband", "Optional even spread of run time"], [F, S, P, T]),
+  ("hyrox-station-session", "Station session", "Reviews a station or strength-endurance workout from your notes, a whiteboard photo or watch laps.",
+   "5 rounds of 25 wall balls and 500 m ski. Did I slow down?",
+   ["Time per rep, per 10 m or per 500 m for every set", "Slowdown from first to last set", "Consistency across sets", "Work-to-rest ratio"], [F, S, P, T]),
+ ],
+}
+
+REL = "https://github.com/PietroPavesi/athlete-skills/releases/latest/download"
+
 INPUTS = [
     ("Files", "FIT, GPX, TCX or CSV exported from your watch, bike computer or app."),
     ("Strava", "Through the Strava connector in your assistant. Your own activities only."),
@@ -59,14 +119,14 @@ def esc(s):
 
 
 def page(p):
-    repo = f"{GH}/{p['repo']}"
+    repo = f"{GH}/athlete-skills/tree/main/skills/{p['slug']}"
     out = [HEAD.format(title=esc(p["title"]), desc=esc(p["desc"]), repo=repo)]
     out.append(f"""<section class="band"><div class="wrap hero">
   <div class="crumb"><a href="../index.html">Home</a> / {esc(p['name'])}</div>
   <h1>{p['h1']}</h1>
-  <p><span class="tag live">v0.2, MIT licence</span></p>
+  <p><span class="tag live">v0.3, MIT licence</span></p>
   <p class="lede">{esc(p['lede'])}</p>
-  <div class="ctas"><a class="btn solid" href="#install">Install the skills</a><a class="btn" href="{repo}">GitHub repository</a></div>
+  <div class="ctas"><a class="btn solid" href="#install">Install the skills</a><a class="btn" href="#skills">See the skills</a></div>
   <div class="answer" aria-label="Example analysis">
     <div class="chart"><p class="cap">{esc(p['pic_cap'])}</p>{p['picture']}</div>
     <div class="says"><p class="cap">What your assistant tells you</p><ul>
@@ -76,11 +136,25 @@ def page(p):
   {('<p class="note">' + esc(p['disclaimer']) + '</p>') if p.get('disclaimer') else ''}
 </div></section>
 """)
-    out.append('<section class="band tint"><div class="wrap"><h2>Skills in this repository</h2><div class="skills mt">')
-    for code, text, status in p["skills"]:
-        cls = "tag live" if status.startswith("v0.") else "tag"
-        out.append(f'<div class="skill"><code>{esc(code)}</code><p>{esc(text)}</p><span class="{cls}">{esc(status)}</span></div>')
+    sk = DETAILS[p["slug"]]
+    out.append(f'<section class="band tint" id="skills"><div class="wrap"><h2>{len(sk)} skills</h2>'
+               '<p class="lede">Install the whole sport, or download only the skill you want.</p><div class="skills mt">')
+    for code, title, _, _, _, _ in sk:
+        out.append(f'<a class="skill" href="#{code}"><code>{esc(code)}</code><p>{esc(title)}</p><span class="go">Details</span></a>')
     out.append("</div></div></section>")
+    for i, (code, title, what, ask, gets, ins) in enumerate(sk):
+        band = "band" if i % 2 == 0 else "band tint"
+        npx = f"npx skills add PietroPavesi/athlete-skills --skill {code}"
+        out.append(f"""<section class="{band}" id="{code}"><div class="wrap split detail">
+  <div><p class="cap">{esc(code)}</p><h2>{esc(title)}</h2><p class="mt">{esc(what)}</p>
+    <div class="ask"><span class="cap">Ask it</span><p>&ldquo;{esc(ask)}&rdquo;</p></div>
+    <p class="chips">{''.join(f'<span>{esc(x)}</span>' for x in ins)}</p></div>
+  <div><h3>What you get</h3><ul class="gets">{''.join(f'<li>{esc(g)}</li>' for g in gets)}</ul>
+    <div class="ctas"><a class="btn solid" href="{REL}/{code}.zip">Download {esc(code)}.zip</a><a class="btn" href="{GH}/athlete-skills/blob/main/skills/{p['slug']}/{code}/SKILL.md">Read SKILL.md</a></div>
+    <div class="prompt cmd"><span>{esc(npx)}</span><button type="button">Copy</button></div>
+    <p class="note">The zip is for the Claude apps: upload it under Settings, Capabilities, Skills, with code execution on.</p></div>
+</div></section>
+""")
     out.append('<section class="band"><div class="wrap"><h2>What you can give it</h2><div class="inputs mt">')
     for h, t in INPUTS:
         out.append(f"<div><h3>{esc(h)}</h3><p>{esc(t)}</p></div>")
@@ -90,15 +164,16 @@ def page(p):
         out.append(f'<div class="prompt"><span>{esc(q)}</span><button type="button">Copy</button></div>')
     out.append("</div></div></section>")
     rp = p["repo"]
-    cmds = [("Claude Code", f"/plugin install {rp} --marketplace PietroPavesi/{rp}"),
-            ("Claude Code, from a terminal", f"claude plugin install {rp} --marketplace PietroPavesi/{rp}"),
-            ("Other coding agents (skills CLI)", f"npx skills add PietroPavesi/{rp}")]
+    sp = p["slug"]
+    cmds = [("Claude Code: add the library once", "/plugin marketplace add PietroPavesi/athlete-skills"),
+            (f"Claude Code: install the {p['name'].lower()} skills only", f"/plugin install {sp}@athlete-skills"),
+            ("Other coding agents (skills CLI): one skill", f"npx skills add PietroPavesi/athlete-skills --skill {DETAILS[sp][0][0]}")]
     rows = "".join(f'<p class="cmdlabel">{esc(l)}</p><div class="prompt cmd"><span>{esc(c)}</span><button type="button">Copy</button></div>' for l, c in cmds)
     out.append(f"""<section class="band red" id="install"><div class="wrap split">
-  <div><h2>Install in one line</h2><p class="mt">Free and open source. Copy the command for the tool you use.</p></div>
+  <div><h2>Install</h2><p class="mt">Free and open source, MIT licence. Copy the command for the tool you use. You only get this sport, not the whole library.</p></div>
   <div>
     {rows}
-    <h3 class="mt">Claude apps (claude.ai, desktop)</h3><p>Add <code>PietroPavesi/{rp}</code> as a plugin marketplace under Customize, Plugins, Add marketplace. Or download a skill zip from the <a href="{repo}/releases">releases page</a> and upload it under Settings, Capabilities, Skills. Code execution must be on.</p>
+    <h3 class="mt">Claude apps (claude.ai, desktop)</h3><p>Use the download button of the skill you want above, then upload the zip under Settings, Capabilities, Skills. Code execution must be on. Or add <code>PietroPavesi/athlete-skills</code> as a plugin marketplace under Customize, Plugins.</p>
     <h3>Any assistant that runs Python</h3><p>Upload a skill folder and ask it to follow <code>SKILL.md</code>.</p>
   </div>
 </div></section>

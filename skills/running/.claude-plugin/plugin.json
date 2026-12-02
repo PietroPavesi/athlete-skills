@@ -1,0 +1,12 @@
+{
+  "name": "running",
+  "description": "Running analysis skills for your own data: session review, intervals and plan vs actual, training load, threshold pace, race review, calculators.",
+  "version": "0.3.0",
+  "author": {
+    "name": "PietroPavesi"
+  },
+  "homepage": "https://pietropavesi.github.io/athlete-skills/running/",
+  "repository": "https://github.com/PietroPavesi/athlete-skills",
+  "license": "MIT",
+  "skills": "./"
+}

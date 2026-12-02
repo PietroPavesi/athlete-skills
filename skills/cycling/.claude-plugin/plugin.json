@@ -1,0 +1,12 @@
+{
+  "name": "cycling",
+  "description": "Cycling analysis skills for your own data: ride review, climbs, power profile, training load, indoor workout check, calculators.",
+  "version": "0.3.0",
+  "author": {
+    "name": "PietroPavesi"
+  },
+  "homepage": "https://pietropavesi.github.io/athlete-skills/cycling/",
+  "repository": "https://github.com/PietroPavesi/athlete-skills",
+  "license": "MIT",
+  "skills": "./"
+}
