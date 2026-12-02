@@ -9,10 +9,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_data import CYC, COMMON_FAQ, DETAILS, GH, HYX, INPUTS, REL, RUN  # noqa: E402
+from site_pages import PAGES  # noqa: E402
+import logo_paths as LOGO  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = f"{GH}/athlete-skills"
 VERSION = "v0.3"
+SITE = "https://pietropavesi.github.io/athlete-skills/"
 SPORTS = [RUN, CYC, HYX]
 PLANNED = [("Swimming", "Pool lengths, stroke, sets and rest, critical swim speed. Open water next."),
            ("Triathlon", "Swim, T1, bike, T2 and run split automatically from one file."),
@@ -26,7 +29,7 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def head(title, desc, pre):
+def head(title, desc, pre, path=""):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -34,9 +37,22 @@ def head(title, desc, pre):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="{SITE}{path}">
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{pre}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B0A09">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athlete Skills">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Athlete Skills: Turn Claude into your Sport Analyst">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{pre}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/style.css">
 <script>try{{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 </head>
@@ -50,8 +66,8 @@ def header(pre, current=None):
         f'<a href="{pre}{p["slug"]}/index.html"{" aria-current=page" if p["slug"] == current else ""}>{esc(p["name"])}</a>'
         for p in SPORTS)
     return f"""<header><div class="wrap">
-  <a class="brand" href="{pre}index.html"><i></i>Athlete Skills</a>
-  <div class="right"><nav>{links}<a class="hide-s" href="{REPO}">GitHub</a></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
+  <a class="brand" href="{pre}index.html" aria-label="Athlete Skills home">{logo_mark("mark")}<span>Athlete Skills</span></a>
+  <div class="right"><nav>{links}<a class="hide-m" href="{pre}guides/index.html"{" aria-current=page" if current == "guides" else ""}>Guides</a><a class="hide-m" href="{pre}about/index.html"{" aria-current=page" if current == "about" else ""}>About</a></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
 </div></header>
 <main>
 """
@@ -60,8 +76,16 @@ def header(pre, current=None):
 def footer(pre):
     return f"""</main>
 <footer><div class="wrap">
-  <p>Athlete Skills. Independent, open source, MIT licence. Not affiliated with Strava, HYROX or any assistant provider. Training insight only, never medical advice.</p>
-  <nav><a href="{REPO}">GitHub</a><a href="{REPO}/releases/latest">Latest release</a><a href="{REPO}/blob/main/LICENSE">Licence</a><a href="https://agentskills.io">Agent Skills format</a><a href="https://www.strava.com/legal/api">Strava API terms</a></nav>
+  <div class="fgrid">
+    <div class="fbrand"><a class="brand" href="{pre}index.html">{logo_mark("mark")}<span>Athlete Skills</span></a>
+      <p>Free, open-source Agent Skills that turn your AI assistant into a careful sport analyst. Scripts compute every number; the assistant explains it.</p>
+      <a class="btn" href="{REPO}">Star on GitHub</a></div>
+    <nav aria-label="Sports"><h4>Sports</h4><a href="{pre}running/index.html">Running</a><a href="{pre}cycling/index.html">Cycling</a><a href="{pre}hyrox-format/index.html">Hyrox-format</a><a href="{pre}index.html#sports">Planned sports</a></nav>
+    <nav aria-label="Learn"><h4>Learn</h4><a href="{pre}guides/index.html">Guides</a><a href="{pre}stories/index.html">Stories</a><a href="{pre}faq/index.html">FAQ</a><a href="https://agentskills.io">Agent Skills format</a></nav>
+    <nav aria-label="Project"><h4>Project</h4><a href="{pre}about/index.html">About</a><a href="{REPO}">GitHub</a><a href="{REPO}/releases/latest">Latest release</a><a href="{REPO}/issues">Report an issue</a></nav>
+    <nav aria-label="Legal"><h4>Legal</h4><a href="{pre}privacy/index.html">Privacy</a><a href="{pre}disclaimer/index.html">Disclaimer</a><a href="{pre}licence/index.html">Licence</a><a href="https://www.strava.com/legal/api">Strava API terms</a></nav>
+  </div>
+  <div class="fbottom"><span>&copy; 2026 Athlete Skills contributors &middot; MIT licence &middot; {VERSION}</span><span>Training insight only, never medical advice. Not affiliated with Strava, HYROX or any assistant provider.</span></div>
 </div></footer>
 <script>
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{{
@@ -86,6 +110,11 @@ document.querySelectorAll('.tabs').forEach(tl=>{{
 </body>
 </html>
 """.replace("{{", "{").replace("}}", "}")
+
+
+def logo_mark(cls):
+    return (f'<svg class="{cls}" viewBox="{LOGO.VIEWBOX}" aria-hidden="true" focusable="false">'
+            f'<path fill="currentColor" d="{LOGO.INK}"/><path fill="var(--accent)" d="{LOGO.ACCENT}"/></svg>')
 
 
 def cmd(text):
@@ -144,7 +173,7 @@ def hero_art(pre):
 def sport_page(p):
     sp = p["slug"]
     skills = DETAILS[sp]
-    o = [head(p["title"], p["desc"], "../"), header("../", sp)]
+    o = [head(p["title"], p["desc"], "../", sp + "/"), header("../", sp)]
     o.append(f"""<section class="first hero"><div class="grid-bg"></div>
 {hero_art("../")}<div class="wrap">
   <div class="coord"><span><b>00 // {esc(p['name'].upper())}</b> &nbsp;{len(skills)} skills &middot; {VERSION}</span><span class="hide-s">Athlete data. AI skills.</span></div>
@@ -177,6 +206,19 @@ def sport_page(p):
     return "".join(o)
 
 
+def extra_page(pg):
+    o = [head(pg["title"], pg["desc"], "../", pg["slug"] + "/"), header("../", pg["slug"])]
+    o.append(f"""<section class="first page-hero"><div class="grid-bg"></div><div class="wrap">
+  <div class="coord"><span><b>{pg['label']}</b></span><span class="hide-s">Athlete data. AI skills.</span></div>
+  <h1>{pg['h1']}</h1>
+  <p class="lede">{pg['lede']}</p>
+</div></section>
+{pg['body']}
+""")
+    o.append(footer("../"))
+    return "".join(o)
+
+
 def home():
     o = [head("Athlete Skills", "Open-source sport skills that help AI assistants analyse your own training data: scripts compute the numbers, the assistant explains them.", ""),
          header("")]
@@ -196,7 +238,7 @@ def home():
   <div class="sports">{cards}</div>
 </div></section>
 <section id="why"><div class="wrap">
-  <p class="label">02 // Principle</p><p class="principle">Scripts compute.<br><span>AI explains.</span></p>
+  <p class="label">02 // Principle</p><p class="principle">Athlete data.<br><span>AI skills.</span></p>
   <div class="grid4">
     <div><h3>Numbers you can trust</h3><p>Every pace, split and watt comes from code that gives the same answer every time. The assistant never guesses a number it can calculate.</p></div>
     <div><h3>Your data, your questions</h3><p>Made for one athlete looking at their own training. Not a coaching platform, not a leaderboard.</p></div>
@@ -227,6 +269,11 @@ if __name__ == "__main__":
     with open(os.path.join(ROOT, "index.html"), "w") as f:
         f.write(home())
     print("wrote index.html")
+    for pg in PAGES:
+        os.makedirs(os.path.join(ROOT, pg["slug"]), exist_ok=True)
+        with open(os.path.join(ROOT, pg["slug"], "index.html"), "w") as f:
+            f.write(extra_page(pg))
+        print("wrote", pg["slug"] + "/index.html")
     for p in SPORTS:
         os.makedirs(os.path.join(ROOT, p["slug"]), exist_ok=True)
         with open(os.path.join(ROOT, p["slug"], "index.html"), "w") as f:
