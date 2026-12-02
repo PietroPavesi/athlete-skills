@@ -19,9 +19,9 @@ Each sport has its own repository with several skills.
 
 | Sport | Repository | Status |
 |---|---|---|
-| Running | [athlete-skills-running](https://github.com/PietroPavesi/athlete-skills-running) | Early release |
-| Cycling | [athlete-skills-cycling](https://github.com/PietroPavesi/athlete-skills-cycling) | Early release |
-| Hyrox-format racing | [athlete-skills-hyrox-format](https://github.com/PietroPavesi/athlete-skills-hyrox-format) | Early release |
+| Running | [athlete-skills-running](https://github.com/PietroPavesi/athlete-skills-running) | v0.2 |
+| Cycling | [athlete-skills-cycling](https://github.com/PietroPavesi/athlete-skills-cycling) | v0.2 |
+| Hyrox-format racing | [athlete-skills-hyrox-format](https://github.com/PietroPavesi/athlete-skills-hyrox-format) | v0.2 |
 | Swimming, triathlon, strength | | Planned |
 
 ## This repository
@@ -44,4 +44,4 @@ Edit sport content in `tools/build_pages.py`, then run `python tools/build_pages
 
 ## Licence
 
-To be decided.
+[MIT](LICENSE). Use it, change it, share it; keep the copyright notice.
