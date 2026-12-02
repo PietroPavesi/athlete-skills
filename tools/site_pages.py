@@ -104,12 +104,31 @@ STORIES = [
      "Time per set, slowdown from first to last set, consistency, and work to rest ratio."),
 ]
 _sp = {"Running": "running", "Cycling": "cycling", "Hyrox-format": "hyrox-format"}
-stories_html = '<div class="stories">' + "".join(f"""<article class="story">
-  <div class="top"><span>{sport}</span><span class="pill">Example scenario</span></div>
-  <h3>{title}</h3><p class="d">{who}</p>
-  <dl><dt>Shares</dt><dd>{shares}</dd><dt>Asks</dt><dd>&ldquo;{asks}&rdquo;</dd><dt>Gets</dt><dd>{gets}</dd></dl>
-  <a class="go" href="../{_sp[sport]}/index.html#{skill}">Skill: <code>{skill}</code> &rarr;</a>
-</article>""" for sport, title, skill, who, shares, asks, gets in STORIES) + "</div>"
+# photo per sport, and a crop position so cards from the same sport don't look identical
+_photo = {"Running": "hero", "Cycling": "hero-cycling", "Hyrox-format": "hero-hyrox"}
+_pos = ["50% 30%", "30% 70%", "70% 50%", "50% 40%", "40% 75%", "50% 45%", "60% 70%"]
+_chips = [["Watch file", "Race review", "Pacing"], ["Watch file", "Plan as text", "Intervals"], ["Strava", "Weekly load", "Ramp"],
+          ["FIT files", "FTP", "Zones"], ["Several rides", "Climbs", "Trend"], ["Screenshot", "Stations", "Run fade"],
+          ["Whiteboard photo", "Sets", "Slowdown"]]
+
+
+def _story(i, sport, title, skill, who, shares, asks, gets):
+    img = f"../assets/{_photo[sport]}-600"
+    chips = "".join(f"<span>{c}</span>" for c in _chips[i])
+    return f"""<article class="story">
+  <picture><source type="image/avif" srcset="{img}.avif"><source type="image/webp" srcset="{img}.webp"><img src="{img}.jpg" alt="" loading="lazy" decoding="async" style="object-position:{_pos[i]}"></picture>
+  <div class="story-in">
+    <span class="tag"><i></i>{sport} &middot; Example scenario</span>
+    <h3>{title}</h3>
+    <p class="sub">{who}</p>
+    <div class="pills">{chips}</div>
+    <dl><dt>Shares</dt><dd>{shares}</dd><dt>Asks</dt><dd>&ldquo;{asks}&rdquo;</dd><dt>Gets</dt><dd>{gets}</dd></dl>
+    <a class="go" href="../{_sp[sport]}/index.html#{skill}">Open <code>{skill}</code> &rarr;</a>
+  </div>
+</article>"""
+
+
+stories_html = '<div class="stories">' + "".join(_story(i, *st) for i, st in enumerate(STORIES)) + "</div>"
 page("stories", "Stories", "Stories: Athlete Skills", "Example scenarios showing how athletes can use Athlete Skills for common training goals.",
      "00 // Stories", "Training goals, worked through",
      "Common goals and how the skills help with each. These are example scenarios written to show what the skills do, not real athletes or real results.",
@@ -182,6 +201,6 @@ page("licence", "Licence", "Licence: Athlete Skills", "Athlete Skills is open so
      block("01 // Code", "MIT licence", f"""
 <p>The skills, scripts and website code are released under the <a class="u" href="{REPO}/blob/main/LICENSE">MIT licence</a>: you can use, copy, modify and share them, including commercially, as long as you keep the copyright and licence notice. There is no warranty.</p>""")
      + block("02 // Exceptions", "What MIT does not cover", """
-<ul><li><b>Hero photo</b> (<code>assets/hero-*</code> and the photo in <code>assets/og.jpg</code>): &copy; Pietro, all rights reserved. Please don't reuse it.</li>
+<ul><li><b>Photos</b> (the runner, cyclist and sled photos in <code>assets/hero-*</code>, also used on the Stories page and in <code>assets/og.jpg</code>): &copy; Pietro, all rights reserved. Please don't reuse them.</li>
 <li><b>Fonts:</b> Inter and JetBrains Mono, under the SIL Open Font License 1.1 (copies in <code>assets/fonts</code>).</li>
 <li><b>Brand names</b> mentioned on the site belong to their owners.</li></ul>"""))

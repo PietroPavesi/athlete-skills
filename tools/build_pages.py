@@ -162,12 +162,18 @@ def skill_rows(sport, skills):
     return "\n".join(out)
 
 
-def hero_art(pre):
-    a = pre + "assets/hero-"
+HERO = {"running": ("hero", "Motion-blurred runner in orange and black"),
+        "cycling": ("hero-cycling", "Motion-blurred cyclist riding a road bike, in orange and black"),
+        "hyrox-format": ("hero-hyrox", "Motion-blurred athlete pushing a weighted sled, in orange and black")}
+
+
+def hero_art(pre, sport="running"):
+    name, alt = HERO[sport]
+    a = pre + f"assets/{name}-"
     srcs = "".join(f'<source type="image/{t}" srcset="{a}600.{t} 600w, {a}896.{t} 896w" sizes="(max-width:820px) 100vw, 45vw">' for t in ("avif", "webp"))
     return (f'<div class="art"><picture>{srcs}<img src="{a}896.jpg" srcset="{a}600.jpg 600w, {a}896.jpg 896w" '
             'sizes="(max-width:820px) 100vw, 45vw" width="896" height="1200" fetchpriority="high" decoding="async" '
-            'alt="Motion-blurred runner in orange and black"></picture></div>')
+            f'alt="{alt}"></picture></div>')
 
 
 def sport_page(p):
@@ -175,7 +181,7 @@ def sport_page(p):
     skills = DETAILS[sp]
     o = [head(p["title"], p["desc"], "../", sp + "/"), header("../", sp)]
     o.append(f"""<section class="first hero"><div class="grid-bg"></div>
-{hero_art("../")}<div class="wrap">
+{hero_art("../", sp)}<div class="wrap">
   <div class="coord"><span><b>00 // {esc(p['name'].upper())}</b> &nbsp;{len(skills)} skills &middot; {VERSION}</span><span class="hide-s">Athlete data. AI skills.</span></div>
   <h1>{esc(p['h1'])}</h1>
   <p class="lede">{esc(p['lede'])}</p>

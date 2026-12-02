@@ -69,4 +69,4 @@ Edit `src/`, never the copies inside `skills/`. Then run `python tools/sync.py` 
 
 [MIT](LICENSE). Use it, change it, share it; keep the copyright notice.
 
-Not covered by MIT: the hero photo (`assets/hero-*` and the photo in `assets/og.jpg`) is © Pietro, all rights reserved. The fonts in `assets/fonts` (Inter, JetBrains Mono) are under the SIL Open Font License 1.1.
+Not covered by MIT: the photos (`assets/hero-*`, also used in `assets/og.jpg`) are © Pietro, all rights reserved. The fonts in `assets/fonts` (Inter, JetBrains Mono) are under the SIL Open Font License 1.1.
