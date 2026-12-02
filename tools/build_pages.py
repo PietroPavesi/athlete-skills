@@ -42,10 +42,6 @@ def head(title, desc, pre):
 </head>
 <body>
 <svg class="grain" aria-hidden="true"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="blurHeavy" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="32 1.5"/></filter>
-<filter id="blurMid" x="-25%" y="-15%" width="150%" height="130%"><feGaussianBlur stdDeviation="14 1.1"/></filter>
-<filter id="ember" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="48 26"/></filter></defs></svg>
 """
 
 
@@ -137,18 +133,20 @@ def skill_rows(sport, skills):
     return "\n".join(out)
 
 
+def hero_art(pre):
+    a = pre + "assets/hero-"
+    srcs = "".join(f'<source type="image/{t}" srcset="{a}600.{t} 600w, {a}896.{t} 896w" sizes="(max-width:820px) 100vw, 45vw">' for t in ("avif", "webp"))
+    return (f'<div class="art"><picture>{srcs}<img src="{a}896.jpg" srcset="{a}600.jpg 600w, {a}896.jpg 896w" '
+            'sizes="(max-width:820px) 100vw, 45vw" width="896" height="1200" fetchpriority="high" decoding="async" '
+            'alt="Motion-blurred runner in orange and black"></picture></div>')
+
+
 def sport_page(p):
     sp = p["slug"]
     skills = DETAILS[sp]
     o = [head(p["title"], p["desc"], "../"), header("../", sp)]
     o.append(f"""<section class="first hero"><div class="grid-bg"></div>
-<div class="art" aria-hidden="true"><svg viewBox="0 0 960 680" preserveAspectRatio="xMidYMid slice">
-  <g filter="url(#ember)"><ellipse cx="590" cy="310" rx="260" ry="165" fill="#FF4D00" opacity=".62"/><ellipse cx="460" cy="370" rx="220" ry="110" fill="#FF6A1A" opacity=".42"/><ellipse cx="700" cy="240" rx="150" ry="95" fill="#FF3B00" opacity=".4"/></g>
-  <g filter="url(#blurHeavy)" opacity=".75"><rect x="180" y="195" width="540" height="16" fill="#FF4D00" opacity=".7"/><rect x="140" y="295" width="590" height="24" fill="#FF6A1A" opacity=".55"/><rect x="220" y="420" width="460" height="14" fill="#FF4D00" opacity=".6"/>
-    <path fill="var(--sil)" d="M585,115 C612,115 632,135 630,162 C628,186 607,202 582,202 L548,225 L645,258 L705,212 L724,230 L650,295 L538,272 L495,355 L605,425 L562,555 L532,548 L562,442 L456,385 L382,475 L270,522 L258,495 L356,448 L432,340 L488,220 L405,242 L348,305 L326,288 L390,212 L525,186 Z"/></g>
-  <g filter="url(#blurMid)" opacity=".88"><path fill="var(--sil)" d="M610,112 C635,112 652,132 650,158 C648,182 628,198 604,198 L572,222 L668,255 L728,210 L744,226 L672,290 L562,268 L518,352 L628,422 L585,552 L556,545 L585,438 L480,382 L406,472 L295,518 L284,492 L380,445 L455,338 L512,218 L430,238 L372,300 L352,284 L415,210 L548,184 Z"/><rect x="595" y="136" width="95" height="9" rx="4" fill="#FF6A1A"/></g>
-  <g stroke="currentColor" stroke-opacity=".2"><line x1="80" y1="142" x2="960" y2="142"/><line x1="140" y1="298" x2="960" y2="298"/><line x1="60" y1="468" x2="960" y2="468"/></g>
-</svg></div><div class="wrap">
+{hero_art("../")}<div class="wrap">
   <div class="coord"><span><b>00 // {esc(p['name'].upper())}</b> &nbsp;{len(skills)} skills &middot; {VERSION}</span><span class="hide-s">Scripts compute. AI explains.</span></div>
   <h1>{esc(p['h1'])}</h1>
   <p class="lede">{esc(p['lede'])}</p>
@@ -186,13 +184,7 @@ def home():
   <h3>{esc(p['h1'])}</h3><p>{esc(CARD[p['slug']])}</p><span class="go">Open &rarr;</span></a>""" for p in SPORTS)
     cards += "".join(f"""<div class="sport planned"><div class="top"><span>{esc(n)}</span><span class="pill">Planned</span></div><h3>{esc(n)}</h3><p>{esc(t)}</p></div>""" for n, t in PLANNED)
     o.append(f"""<section class="first hero"><div class="grid-bg"></div>
-<div class="art" aria-hidden="true"><svg viewBox="0 0 960 680" preserveAspectRatio="xMidYMid slice">
-  <g filter="url(#ember)"><ellipse cx="590" cy="310" rx="260" ry="165" fill="#FF4D00" opacity=".62"/><ellipse cx="460" cy="370" rx="220" ry="110" fill="#FF6A1A" opacity=".42"/><ellipse cx="700" cy="240" rx="150" ry="95" fill="#FF3B00" opacity=".4"/></g>
-  <g filter="url(#blurHeavy)" opacity=".75"><rect x="180" y="195" width="540" height="16" fill="#FF4D00" opacity=".7"/><rect x="140" y="295" width="590" height="24" fill="#FF6A1A" opacity=".55"/><rect x="220" y="420" width="460" height="14" fill="#FF4D00" opacity=".6"/>
-    <path fill="var(--sil)" d="M585,115 C612,115 632,135 630,162 C628,186 607,202 582,202 L548,225 L645,258 L705,212 L724,230 L650,295 L538,272 L495,355 L605,425 L562,555 L532,548 L562,442 L456,385 L382,475 L270,522 L258,495 L356,448 L432,340 L488,220 L405,242 L348,305 L326,288 L390,212 L525,186 Z"/></g>
-  <g filter="url(#blurMid)" opacity=".88"><path fill="var(--sil)" d="M610,112 C635,112 652,132 650,158 C648,182 628,198 604,198 L572,222 L668,255 L728,210 L744,226 L672,290 L562,268 L518,352 L628,422 L585,552 L556,545 L585,438 L480,382 L406,472 L295,518 L284,492 L380,445 L455,338 L512,218 L430,238 L372,300 L352,284 L415,210 L548,184 Z"/><rect x="595" y="136" width="95" height="9" rx="4" fill="#FF6A1A"/></g>
-  <g stroke="currentColor" stroke-opacity=".2"><line x1="80" y1="142" x2="960" y2="142"/><line x1="140" y1="298" x2="960" y2="298"/><line x1="60" y1="468" x2="960" y2="468"/></g>
-</svg></div><div class="wrap">
+{hero_art("")}<div class="wrap">
   <div class="coord"><span><b>00 // Telemetry</b> &nbsp;Open-source Agent Skills &middot; {VERSION} &middot; MIT</span><span class="hide-s">Scripts compute. AI explains.</span></div>
   <h1>Your training data,<br>explained.</h1>
   <p class="lede">Sport skills for AI assistants. Share a watch file, your Strava, a screenshot or a few lines of text. Small scripts compute the numbers; your assistant tells you what they mean.</p>
