@@ -147,7 +147,7 @@ def sport_page(p):
     o = [head(p["title"], p["desc"], "../"), header("../", sp)]
     o.append(f"""<section class="first hero"><div class="grid-bg"></div>
 {hero_art("../")}<div class="wrap">
-  <div class="coord"><span><b>00 // {esc(p['name'].upper())}</b> &nbsp;{len(skills)} skills &middot; {VERSION}</span><span class="hide-s">Scripts compute. AI explains.</span></div>
+  <div class="coord"><span><b>00 // {esc(p['name'].upper())}</b> &nbsp;{len(skills)} skills &middot; {VERSION}</span><span class="hide-s">Athlete data. AI skills.</span></div>
   <h1>{esc(p['h1'])}</h1>
   <p class="lede">{esc(p['lede'])}</p>
   {install_card(sp, p['name'], skills)}
@@ -185,9 +185,9 @@ def home():
     cards += "".join(f"""<div class="sport planned"><div class="top"><span>{esc(n)}</span><span class="pill">Planned</span></div><h3>{esc(n)}</h3><p>{esc(t)}</p></div>""" for n, t in PLANNED)
     o.append(f"""<section class="first hero"><div class="grid-bg"></div>
 {hero_art("")}<div class="wrap">
-  <div class="coord"><span><b>00 // Telemetry</b> &nbsp;Open-source Agent Skills &middot; {VERSION} &middot; MIT</span><span class="hide-s">Scripts compute. AI explains.</span></div>
-  <h1>Your training data,<br>explained.</h1>
-  <p class="lede">Sport skills for AI assistants. Share a watch file, your Strava, a screenshot or a few lines of text. Small scripts compute the numbers; your assistant tells you what they mean.</p>
+  <div class="coord"><span><b>00 // Telemetry</b> &nbsp;Free &amp; open source Agent Skills</span><span class="hide-s">Athlete data. AI skills.</span></div>
+  <h1>Your activity analysed.</h1>
+  <p class="lede">Free add-ons for Claude and other AI assistants. Share a workout, Strava activity, notes or screenshot. The skills handle the math; your AI explains what it means.</p>
   <div class="ctas"><a class="btn solid" href="#sports">Pick your sport</a><a class="btn" href="{REPO}">GitHub</a></div>
 </div></section>
 <section id="sports"><div class="wrap">
