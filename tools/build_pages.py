@@ -186,7 +186,7 @@ def home():
     o.append(f"""<section class="first hero"><div class="grid-bg"></div>
 {hero_art("")}<div class="wrap">
   <div class="coord"><span><b>00 // Telemetry</b> &nbsp;Free &amp; open source Agent Skills</span><span class="hide-s">Athlete data. AI skills.</span></div>
-  <h1>Your activity analysed.</h1>
+  <h1>Turn Claude into your Sport Analyst</h1>
   <p class="lede">Free add-ons for Claude and other AI assistants. Share a workout, Strava activity, notes or screenshot. The skills handle the math; your AI explains what it means.</p>
   <div class="ctas"><a class="btn solid" href="#sports">Pick your sport</a><a class="btn" href="{REPO}">GitHub</a></div>
 </div></section>
