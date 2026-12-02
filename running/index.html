@@ -9,15 +9,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+<svg class="grain" aria-hidden="true"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="blurHeavy" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="32 1.5"/></filter>
+<filter id="blurMid" x="-25%" y="-15%" width="150%" height="130%"><feGaussianBlur stdDeviation="14 1.1"/></filter>
+<filter id="ember" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="48 26"/></filter></defs></svg>
 <header><div class="wrap">
   <a class="brand" href="../index.html"><i></i>Athlete Skills</a>
-  <nav><a href="../running/index.html" aria-current=page>Running</a><a href="../cycling/index.html">Cycling</a><a href="../hyrox-format/index.html">Hyrox-format</a><a class="hide-s" href="https://github.com/PietroPavesi/athlete-skills">GitHub</a></nav>
+  <div class="right"><nav><a href="../running/index.html" aria-current=page>Running</a><a href="../cycling/index.html">Cycling</a><a href="../hyrox-format/index.html">Hyrox-format</a><a class="hide-s" href="https://github.com/PietroPavesi/athlete-skills">GitHub</a></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
 </div></header>
 <main>
-<section class="first"><div class="wrap">
-  <p class="eyebrow"><span class="dot"></span>Athlete Skills &middot; 6 skills &middot; v0.3</p>
+<section class="first hero"><div class="grid-bg"></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 960 680" preserveAspectRatio="xMidYMid slice">
+  <g filter="url(#ember)"><ellipse cx="590" cy="310" rx="260" ry="165" fill="#FF4D00" opacity=".62"/><ellipse cx="460" cy="370" rx="220" ry="110" fill="#FF6A1A" opacity=".42"/><ellipse cx="700" cy="240" rx="150" ry="95" fill="#FF3B00" opacity=".4"/></g>
+  <g filter="url(#blurHeavy)" opacity=".75"><rect x="180" y="195" width="540" height="16" fill="#FF4D00" opacity=".7"/><rect x="140" y="295" width="590" height="24" fill="#FF6A1A" opacity=".55"/><rect x="220" y="420" width="460" height="14" fill="#FF4D00" opacity=".6"/>
+    <path fill="var(--sil)" d="M585,115 C612,115 632,135 630,162 C628,186 607,202 582,202 L548,225 L645,258 L705,212 L724,230 L650,295 L538,272 L495,355 L605,425 L562,555 L532,548 L562,442 L456,385 L382,475 L270,522 L258,495 L356,448 L432,340 L488,220 L405,242 L348,305 L326,288 L390,212 L525,186 Z"/></g>
+  <g filter="url(#blurMid)" opacity=".88"><path fill="var(--sil)" d="M610,112 C635,112 652,132 650,158 C648,182 628,198 604,198 L572,222 L668,255 L728,210 L744,226 L672,290 L562,268 L518,352 L628,422 L585,552 L556,545 L585,438 L480,382 L406,472 L295,518 L284,492 L380,445 L455,338 L512,218 L430,238 L372,300 L352,284 L415,210 L548,184 Z"/><rect x="595" y="136" width="95" height="9" rx="4" fill="#FF6A1A"/></g>
+  <g stroke="currentColor" stroke-opacity=".2"><line x1="80" y1="142" x2="960" y2="142"/><line x1="140" y1="298" x2="960" y2="298"/><line x1="60" y1="468" x2="960" y2="468"/></g>
+</svg></div><div class="wrap">
+  <div class="coord"><span><b>00 // RUNNING</b> &nbsp;6 skills &middot; v0.3</span><span class="hide-s">Scripts compute. AI explains.</span></div>
   <h1>Running</h1>
   <p class="lede">Splits, intervals against your plan, race pacing, training load, threshold pace and quick calculators, worked out from your own runs.</p>
   <div class="install">
@@ -40,7 +53,7 @@
   
 </div></section>
 <section id="skills"><div class="wrap">
-  <h2>The skills</h2>
+  <p class="label">01 // Skills</p><h2>The skills</h2>
   <p class="lede">Open a skill for an example question, what it gives you and a direct download.</p>
   <div class="list">
 <details id="running-session-review">
@@ -94,13 +107,13 @@
 </div>
 </div></section>
 <section><div class="wrap">
-  <h2>What you get back</h2>
+  <p class="label">02 // Example</p><h2>What you get back</h2>
   <p class="lede">Sunday long run, 13 km. Scripts computed every number; the assistant wrote the explanation.</p>
   <div class="example"><div><b>Pacing score 98 out of 100</b><p>Every km within a couple of seconds of 5:21.</p></div><div><b>Heart-rate drift 3.4%</b><p>Heart rate rose from about 153 to 158 bpm at the same pace between the two halves.</p></div><div><b>No threshold estimate</b><p>There were no hard efforts in this run, so the skill says so instead of guessing.</p></div></div>
   <p class="note" style="margin-top:14px">Example output from a synthetic test file.</p>
 </div></section>
 <section><div class="wrap two">
-  <div><h2>Details</h2><p class="lede">Inputs, methods and common questions.</p></div>
+  <div><p class="label">03 // Details</p><h2>Details</h2><p class="lede">Inputs, methods and common questions.</p></div>
   <div class="fold">
     <details><summary>What you can give it</summary><div><table><tr><td>Files</td><td>FIT, GPX, TCX or CSV exported from your watch, bike computer or app.</td></tr><tr><td>Strava</td><td>Through the Strava connector in your assistant. Your own activities only.</td></tr><tr><td>Screenshots and photos</td><td>Watch screens, lap tables, machine displays, results pages. Values are read into a table you confirm; unreadable ones stay blank.</td></tr><tr><td>Text</td><td>Splits or a workout typed or pasted in plain words.</td></tr></table><p class="note" style="margin-top:12px">A screenshot or a typed split list gives fewer details than a file. The assistant tells you which metrics need second-by-second data, like heart-rate drift.</p></div></details>
     <details><summary>Methods</summary><div><table><tr><td>Interval detection</td><td>Device laps when they alternate fast and slow, otherwise a two-group split of smoothed speed. Boundaries within about 10 seconds.</td></tr><tr><td>Pacing score</td><td>100 minus 10 x the variation of split pace (%). Our own rule of thumb, not a standard.</td></tr><tr><td>Grade-adjusted pace</td><td>Energy cost of running on slopes from Minetti et al. (2002).</td></tr><tr><td>Heart-rate drift</td><td>Speed per heartbeat in the first vs second half of the steady part, after a 10-minute warm-up.</td></tr><tr><td>Threshold estimate</td><td>Critical speed from best 3-minute and 12-minute efforts. Only as good as how hard those were.</td></tr><tr><td>Training load</td><td>Strava relative effort, or Edwards TRIMP with your max heart rate, or moving minutes.</td></tr><tr><td>Plan vs actual</td><td>Device laps when they match the plan; otherwise each work/rest boundary snaps to the sharpest nearby change in speed.</td></tr><tr><td>Race review</td><td>Splits scaled to the race distance, compared with an even run at goal pace.</td></tr><tr><td>Race prediction</td><td>Riegel&#x27;s formula, or your own exponent fitted to two or more results.</td></tr><tr><td>Critical speed from races</td><td>Linear distance-time model fitted to your results.</td></tr><tr><td>VDOT</td><td>Daniels and Gilbert (1979) equations.</td></tr><tr><td>Heart-rate zones</td><td>50 to 100% of max heart rate, or of heart-rate reserve (Karvonen).</td></tr></table></div></details>
@@ -118,6 +131,13 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select it';}
   setTimeout(()=>{b.textContent='Copy';},1600);
 }));
+(()=>{
+  const b=document.getElementById('mode'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+  const cur=()=>r.dataset.theme||(mq.matches?'dark':'light');
+  const label=()=>{b.querySelector('span').textContent=cur()==='dark'?'Light':'Dark';};
+  b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}label();});
+  mq.addEventListener('change',label);label();
+})();
 document.querySelectorAll('.tabs').forEach(tl=>{
   const tabs=[...tl.querySelectorAll('button')];
   tabs.forEach(t=>t.addEventListener('click',()=>{

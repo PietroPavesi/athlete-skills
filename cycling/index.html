@@ -9,15 +9,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+<svg class="grain" aria-hidden="true"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="blurHeavy" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="32 1.5"/></filter>
+<filter id="blurMid" x="-25%" y="-15%" width="150%" height="130%"><feGaussianBlur stdDeviation="14 1.1"/></filter>
+<filter id="ember" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="48 26"/></filter></defs></svg>
 <header><div class="wrap">
   <a class="brand" href="../index.html"><i></i>Athlete Skills</a>
-  <nav><a href="../running/index.html">Running</a><a href="../cycling/index.html" aria-current=page>Cycling</a><a href="../hyrox-format/index.html">Hyrox-format</a><a class="hide-s" href="https://github.com/PietroPavesi/athlete-skills">GitHub</a></nav>
+  <div class="right"><nav><a href="../running/index.html">Running</a><a href="../cycling/index.html" aria-current=page>Cycling</a><a href="../hyrox-format/index.html">Hyrox-format</a><a class="hide-s" href="https://github.com/PietroPavesi/athlete-skills">GitHub</a></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
 </div></header>
 <main>
-<section class="first"><div class="wrap">
-  <p class="eyebrow"><span class="dot"></span>Athlete Skills &middot; 6 skills &middot; v0.3</p>
+<section class="first hero"><div class="grid-bg"></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 960 680" preserveAspectRatio="xMidYMid slice">
+  <g filter="url(#ember)"><ellipse cx="590" cy="310" rx="260" ry="165" fill="#FF4D00" opacity=".62"/><ellipse cx="460" cy="370" rx="220" ry="110" fill="#FF6A1A" opacity=".42"/><ellipse cx="700" cy="240" rx="150" ry="95" fill="#FF3B00" opacity=".4"/></g>
+  <g filter="url(#blurHeavy)" opacity=".75"><rect x="180" y="195" width="540" height="16" fill="#FF4D00" opacity=".7"/><rect x="140" y="295" width="590" height="24" fill="#FF6A1A" opacity=".55"/><rect x="220" y="420" width="460" height="14" fill="#FF4D00" opacity=".6"/>
+    <path fill="var(--sil)" d="M585,115 C612,115 632,135 630,162 C628,186 607,202 582,202 L548,225 L645,258 L705,212 L724,230 L650,295 L538,272 L495,355 L605,425 L562,555 L532,548 L562,442 L456,385 L382,475 L270,522 L258,495 L356,448 L432,340 L488,220 L405,242 L348,305 L326,288 L390,212 L525,186 Z"/></g>
+  <g filter="url(#blurMid)" opacity=".88"><path fill="var(--sil)" d="M610,112 C635,112 652,132 650,158 C648,182 628,198 604,198 L572,222 L668,255 L728,210 L744,226 L672,290 L562,268 L518,352 L628,422 L585,552 L556,545 L585,438 L480,382 L406,472 L295,518 L284,492 L380,445 L455,338 L512,218 L430,238 L372,300 L352,284 L415,210 L548,184 Z"/><rect x="595" y="136" width="95" height="9" rx="4" fill="#FF6A1A"/></g>
+  <g stroke="currentColor" stroke-opacity=".2"><line x1="80" y1="142" x2="960" y2="142"/><line x1="140" y1="298" x2="960" y2="298"/><line x1="60" y1="468" x2="960" y2="468"/></g>
+</svg></div><div class="wrap">
+  <div class="coord"><span><b>00 // CYCLING</b> &nbsp;6 skills &middot; v0.3</span><span class="hide-s">Scripts compute. AI explains.</span></div>
   <h1>Cycling</h1>
   <p class="lede">Climbs and how you paced them, your power profile and FTP, fitness and fatigue over weeks, and how your trainer workouts matched the plan.</p>
   <div class="install">
@@ -40,7 +53,7 @@
   
 </div></section>
 <section id="skills"><div class="wrap">
-  <h2>The skills</h2>
+  <p class="label">01 // Skills</p><h2>The skills</h2>
   <p class="lede">Open a skill for an example question, what it gives you and a direct download.</p>
   <div class="list">
 <details id="ride-review">
@@ -94,13 +107,13 @@
 </div>
 </div></section>
 <section><div class="wrap">
-  <h2>What you get back</h2>
+  <p class="label">02 // Example</p><h2>What you get back</h2>
   <p class="lede">Saturday ride, 34.5 km, 464 m climbing. Scripts computed every number; the assistant wrote the explanation.</p>
   <div class="example"><div><b>Climb 1: 5.1 km at 5.9%</b><p>255 W average, 255 W in the first half and 254 W in the second. Evenly paced.</p></div><div><b>Climb 2: 2.1 km at 7.5%</b><p>Climbed at 805 vertical metres per hour, 274 W.</p></div><div><b>Coasting 12% of moving time</b><p>All of it on the descents. FTP estimate 242 W from the best 20 minutes.</p></div></div>
   <p class="note" style="margin-top:14px">Example output from a synthetic test file.</p>
 </div></section>
 <section><div class="wrap two">
-  <div><h2>Details</h2><p class="lede">Inputs, methods and common questions.</p></div>
+  <div><p class="label">03 // Details</p><h2>Details</h2><p class="lede">Inputs, methods and common questions.</p></div>
   <div class="fold">
     <details><summary>What you can give it</summary><div><table><tr><td>Files</td><td>FIT, GPX, TCX or CSV exported from your watch, bike computer or app.</td></tr><tr><td>Strava</td><td>Through the Strava connector in your assistant. Your own activities only.</td></tr><tr><td>Screenshots and photos</td><td>Watch screens, lap tables, machine displays, results pages. Values are read into a table you confirm; unreadable ones stay blank.</td></tr><tr><td>Text</td><td>Splits or a workout typed or pasted in plain words.</td></tr></table><p class="note" style="margin-top:12px">Normalized Power and climb pacing need second-by-second data from a file or Strava. From a screenshot the assistant works with the totals it can read.</p></div></details>
     <details><summary>Methods</summary><div><table><tr><td>Terrain split</td><td>Altitude smoothed over 200 m; each 100 m classed as climb (2.5% or steeper), descent or flat.</td></tr><tr><td>Climbs</td><td>Climbing stretches of at least 500 m and 25 m gain, allowing short easings.</td></tr><tr><td>Normalized Power</td><td>30-second rolling average of power, fourth-power mean, fourth root.</td></tr><tr><td>FTP estimate</td><td>95% of best 20-minute power. Fair only after a hard, steady 20 minutes.</td></tr><tr><td>Power zones</td><td>Coggan&#x27;s 7 zones as a share of FTP.</td></tr><tr><td>Coasting</td><td>Moving with cadence, or power without a cadence sensor, near zero.</td></tr><tr><td>Fitness, fatigue, form</td><td>Daily load with 42-day and 7-day exponential weighting (Banister&#x27;s model); form = fitness minus fatigue.</td></tr><tr><td>Plan vs actual</td><td>Steps matched by laps or by the sharpest change in power; time in range uses 3-second power.</td></tr><tr><td>FTP from tests</td><td>95% of 20 minutes, 90% of 8 minutes, 75% of the best ramp minute. Population averages.</td></tr></table></div></details>
@@ -118,6 +131,13 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select it';}
   setTimeout(()=>{b.textContent='Copy';},1600);
 }));
+(()=>{
+  const b=document.getElementById('mode'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+  const cur=()=>r.dataset.theme||(mq.matches?'dark':'light');
+  const label=()=>{b.querySelector('span').textContent=cur()==='dark'?'Light':'Dark';};
+  b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}label();});
+  mq.addEventListener('change',label);label();
+})();
 document.querySelectorAll('.tabs').forEach(tl=>{
   const tabs=[...tl.querySelectorAll('button')];
   tabs.forEach(t=>t.addEventListener('click',()=>{
