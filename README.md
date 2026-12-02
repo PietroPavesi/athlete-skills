@@ -33,7 +33,7 @@ One repository, one plugin per sport. Install only the sport you need, or a sing
 ```
 Use `cycling@athlete-skills` or `hyrox-format@athlete-skills` for the other sports.
 
-**Claude apps (claude.ai, desktop):** download a single skill zip from the [latest release](https://github.com/PietroPavesi/athlete-skills/releases/latest) (each sport page on the website has a download button per skill) and upload it under Settings > Capabilities > Skills. Code execution must be on.
+**Claude apps (claude.ai, desktop):** download a single skill zip from the [latest release](https://github.com/PietroPavesi/athlete-skills/releases/latest) (each sport page on the website has a download button per skill, and `<sport>-skills.zip` holds every zip of one sport) and upload it under Settings > Capabilities > Skills. Code execution must be on.
 
 **Other coding agents** ([skills CLI](https://github.com/vercel-labs/skills) from Vercel Labs):
 ```

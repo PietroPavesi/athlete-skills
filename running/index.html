@@ -3,110 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
 <title>Athlete Skills: Running</title>
 <meta name="description" content="Sport skills that help AI assistants analyse your own runs: splits, intervals and plan vs actual, race review, load, threshold pace and calculators.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="nav"><div class="wrap">
+<header><div class="wrap">
   <a class="brand" href="../index.html"><i></i>Athlete Skills</a>
-  <nav><a href="../running/index.html">Running</a><a href="../cycling/index.html">Cycling</a><a href="../hyrox-format/index.html">Hyrox-format</a><a href="https://github.com/PietroPavesi/athlete-skills/tree/main/skills/running">GitHub</a></nav>
+  <nav><a href="../running/index.html" aria-current=page>Running</a><a href="../cycling/index.html">Cycling</a><a href="../hyrox-format/index.html">Hyrox-format</a><a class="hide-s" href="https://github.com/PietroPavesi/athlete-skills">GitHub</a></nav>
 </div></header>
 <main>
-<section class="band"><div class="wrap hero">
-  <div class="crumb"><a href="../index.html">Home</a> / Running</div>
+<section class="first"><div class="wrap">
+  <p class="eyebrow"><span class="dot"></span>Athlete Skills &middot; 6 skills &middot; v0.3</p>
   <h1>Running</h1>
-  <p><span class="tag live">v0.3, MIT licence</span></p>
   <p class="lede">Splits, intervals against your plan, race pacing, training load, threshold pace and quick calculators, worked out from your own runs.</p>
-  <div class="ctas"><a class="btn solid" href="#install">Install the skills</a><a class="btn" href="#skills">See the skills</a></div>
-  <div class="answer" aria-label="Example analysis">
-    <div class="chart"><p class="cap">Sunday long run, 13 km. Heart rate per km (bars start at 120 bpm), with pace</p><div class="bars"><div class="bar"><span>Km 1</span><b style="width:62%"></b><span>5:21 · 148 bpm</span></div><div class="bar"><span>Km 2</span><b style="width:69%"></b><span>5:20 · 151 bpm</span></div><div class="bar"><span>Km 3</span><b style="width:71%"></b><span>5:21 · 152 bpm</span></div><div class="bar"><span>Km 4</span><b style="width:73%"></b><span>5:22 · 153 bpm</span></div><div class="bar"><span>Km 5</span><b style="width:76%"></b><span>5:20 · 154 bpm</span></div><div class="bar"><span>Km 6</span><b style="width:78%"></b><span>5:21 · 155 bpm</span></div><div class="bar"><span>Km 7</span><b style="width:80%"></b><span>5:22 · 156 bpm</span></div><div class="bar"><span>Km 8</span><b style="width:82%"></b><span>5:21 · 157 bpm</span></div><div class="bar"><span>Km 9</span><b style="width:84%"></b><span>5:21 · 158 bpm</span></div><div class="bar"><span>Km 10</span><b style="width:87%"></b><span>5:22 · 159 bpm</span></div><div class="bar"><span>Km 11</span><b style="width:89%"></b><span>5:21 · 160 bpm</span></div><div class="bar"><span>Km 12</span><b style="width:91%"></b><span>5:22 · 161 bpm</span></div><div class="bar"><span>Km 13</span><b style="width:91%"></b><span>5:21 · 161 bpm</span></div></div></div>
-    <div class="says"><p class="cap">What your assistant tells you</p><ul>
-      <li><strong>Pacing score 98 out of 100</strong>Every km within a couple of seconds of 5:21.</li><li><strong>Heart-rate drift 3.4%</strong>Heart rate rose from about 153 to 158 bpm at the same pace between the two halves.</li><li><strong>No threshold estimate</strong>There were no hard efforts in this run, so the skill says so instead of guessing.</li>
-    </ul><p class="note">Example output from a synthetic test file.</p></div>
+  <div class="install">
+  <div class="head"><h3>Install all 6 running skills</h3><div class="tabs" role="tablist"><button type="button" role="tab" id="t-running-code" aria-controls="p-running-code" aria-selected="true">Claude Code</button><button type="button" role="tab" id="t-running-app" aria-controls="p-running-app" aria-selected="false">Claude app</button><button type="button" role="tab" id="t-running-other" aria-controls="p-running-other" aria-selected="false">Other agents</button></div></div>
+  <div class="pane" id="p-running-code" role="tabpanel">
+    <div class="cmd"><code>/plugin marketplace add PietroPavesi/athlete-skills</code><button type="button" data-copy>Copy</button></div>
+    <div class="cmd"><code>/plugin install running@athlete-skills</code><button type="button" data-copy>Copy</button></div>
+    <p class="note">Two commands in Claude Code. The first adds the library, the second installs this sport only. From a terminal, start each with <code>claude plugin</code> instead of the slash.</p>
   </div>
+  <div class="pane" id="p-running-app" role="tabpanel" hidden>
+    <ol><li>In claude.ai or the desktop app, open <b>Customize, Plugins</b> and add the marketplace <code>PietroPavesi/athlete-skills</code>.</li>
+    <li>Install <b>running</b>.</li></ol>
+    <p class="note">Or upload skills one by one: <a class="u" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-skills.zip"><b>download all 6 zips</b></a> in one file, unpack it, and upload each zip under Settings, Capabilities, Skills. Code execution must be on.</p>
+  </div>
+  <div class="pane" id="p-running-other" role="tabpanel" hidden>
+    <div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-session-review --skill running-intervals --skill running-training-load --skill running-threshold --skill running-race-review --skill running-calculators</code><button type="button" data-copy>Copy</button></div>
+    <p class="note">For Claude Code, Cursor, Codex and other agents that read Agent Skills, through the open-source <a class="u" href="https://github.com/vercel-labs/skills">skills CLI</a> (Node.js 22 or later). Any assistant that runs Python can also use an unpacked skill folder.</p>
+  </div>
+</div>
   
 </div></section>
-<section class="band tint" id="skills"><div class="wrap"><h2>6 skills</h2><p class="lede">Install the whole sport, or download only the skill you want.</p><div class="skills mt"><a class="skill" href="#running-session-review"><code>running-session-review</code><p>Session review</p><span class="go">Details</span></a><a class="skill" href="#running-intervals"><code>running-intervals</code><p>Intervals and plan vs actual</p><span class="go">Details</span></a><a class="skill" href="#running-training-load"><code>running-training-load</code><p>Training load</p><span class="go">Details</span></a><a class="skill" href="#running-threshold"><code>running-threshold</code><p>Threshold pace</p><span class="go">Details</span></a><a class="skill" href="#running-race-review"><code>running-race-review</code><p>Race review</p><span class="go">Details</span></a><a class="skill" href="#running-calculators"><code>running-calculators</code><p>Calculators</p><span class="go">Details</span></a></div></div></section><section class="band" id="running-session-review"><div class="wrap split detail">
-  <div><p class="cap">running-session-review</p><h2>Session review</h2><p class="mt">Everything about one run: how the splits went, how even your pacing was, how hilly it was in effort terms, and whether your heart rate drifted on a steady run.</p>
-    <div class="ask"><span class="cap">Ask it</span><p>&ldquo;Here&#x27;s this morning&#x27;s run. How did it go?&rdquo;</p></div>
-    <p class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></p></div>
-  <div><h3>What you get</h3><ul class="gets"><li>Splits per km or mile, moving vs elapsed time</li><li>Pacing score and grade-adjusted pace on hills</li><li>Heart-rate drift (aerobic decoupling) on steady runs</li><li>Best efforts inside the run, cadence, zones if you give your max HR</li></ul>
-    <div class="ctas"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-session-review.zip">Download running-session-review.zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-session-review/SKILL.md">Read SKILL.md</a></div>
-    <div class="prompt cmd"><span>npx skills add PietroPavesi/athlete-skills --skill running-session-review</span><button type="button">Copy</button></div>
-    <p class="note">The zip is for the Claude apps: upload it under Settings, Capabilities, Skills, with code execution on.</p></div>
+<section id="skills"><div class="wrap">
+  <h2>The skills</h2>
+  <p class="lede">Open a skill for an example question, what it gives you and a direct download.</p>
+  <div class="list">
+<details id="running-session-review">
+  <summary><div class="t"><h3>Session review</h3><code>running-session-review</code></div><p class="d">Everything about one run: how the splits went, how even your pacing was, how hilly it was in effort terms, and whether your heart rate drifted on a steady run.</p><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="body">
+    <div><h4>Ask it</h4><p class="ask">&ldquo;Here&#x27;s this morning&#x27;s run. How did it go?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
+    <div><h4>What you get</h4><ul><li>Splits per km or mile, moving vs elapsed time</li><li>Pacing score and grade-adjusted pace on hills</li><li>Heart-rate drift (aerobic decoupling) on steady runs</li><li>Best efforts inside the run, cadence, zones if you give your max HR</li></ul></div>
+    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-session-review.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-session-review/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-session-review</code><button type="button" data-copy>Copy</button></div></div>
+  </div>
+</details>
+<details id="running-intervals">
+  <summary><div class="t"><h3>Intervals and plan vs actual</h3><code>running-intervals</code></div><p class="d">Finds your reps and recoveries automatically, then shows how consistent they were. Tell it the workout you planned and it checks every step against its target.</p><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="body">
+    <div><h4>Ask it</h4><p class="ask">&ldquo;Plan was 6x(800m @3:45/km, 90s jog). Did I hit it?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
+    <div><h4>What you get</h4><ul><li>Each rep&#x27;s time, pace and heart rate</li><li>Consistency and fade from first to last rep</li><li>Heart-rate recovery between reps</li><li>Each planned step marked on target, faster or slower</li></ul></div>
+    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-intervals.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-intervals/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-intervals</code><button type="button" data-copy>Copy</button></div></div>
+  </div>
+</details>
+<details id="running-training-load">
+  <summary><div class="t"><h3>Training load</h3><code>running-training-load</code></div><p class="d">Looks across weeks of running to show whether your volume and load are building steadily, jumping, or dropping.</p><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="body">
+    <div><h4>Ask it</h4><p class="ask">&ldquo;Using my last 8 weeks on Strava, is my load building too fast?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
+    <div><h4>What you get</h4><ul><li>Weekly distance, time, longest run and load</li><li>Last 7 days vs your 4-week average</li><li>Monotony (how similar your days are)</li><li>Pace and efficiency trends over time</li></ul></div>
+    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-training-load.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-training-load/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-training-load</code><button type="button" data-copy>Copy</button></div></div>
+  </div>
+</details>
+<details id="running-threshold">
+  <summary><div class="t"><h3>Threshold pace</h3><code>running-threshold</code></div><p class="d">Estimates the pace you could hold for roughly 30 to 60 minutes, from hard efforts in your files or from two or more recent race results.</p><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="body">
+    <div><h4>Ask it</h4><p class="ask">&ldquo;I ran 5k in 20:10 and 10k in 42:30. What&#x27;s my threshold pace?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Text</span></div></div>
+    <div><h4>What you get</h4><ul><li>Critical speed from your best 3- and 12-minute efforts</li><li>Critical speed and D&#x27; from race results, with how well each fits</li><li>VDOT and a 60-minute race pace for reference</li><li>Says so when the data has no hard efforts</li></ul></div>
+    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-threshold.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-threshold/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-threshold</code><button type="button" data-copy>Copy</button></div></div>
+  </div>
+</details>
+<details id="running-race-review">
+  <summary><div class="t"><h3>Race review</h3><code>running-race-review</code></div><p class="d">Shows where a race was won or lost: at each split, how far ahead or behind an even run at your goal pace you were, and how pace and heart rate changed by quarter.</p><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="body">
+    <div><h4>Ask it</h4><p class="ask">&ldquo;Here&#x27;s my half marathon. I wanted 1:45. Where did it go wrong?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
+    <div><h4>What you get</h4><ul><li>Finish time vs goal</li><li>Time ahead or behind goal pace at every split</li><li>First vs second half, pace and heart rate by quarter</li><li>Fade, fastest and slowest split, time stopped</li></ul></div>
+    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-race-review.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-race-review/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-race-review</code><button type="button" data-copy>Copy</button></div></div>
+  </div>
+</details>
+<details id="running-calculators">
+  <summary><div class="t"><h3>Calculators</h3><code>running-calculators</code></div><p class="d">Quick what-if numbers with published formulas, each named in the answer.</p><span class="plus" aria-hidden="true">+</span></summary>
+  <div class="body">
+    <div><h4>Ask it</h4><p class="ask">&ldquo;If I can run 10k in 42:30, what could I run for a half?&rdquo;</p><div class="chips"><span>Text</span></div></div>
+    <div><h4>What you get</h4><ul><li>Pace and speed conversion, finish times</li><li>Race prediction (Riegel), critical speed, VDOT</li><li>Heart-rate zones (max or heart-rate reserve)</li><li>Pace-based training stress, sweat rate</li></ul></div>
+    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-calculators.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-calculators/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-calculators</code><button type="button" data-copy>Copy</button></div></div>
+  </div>
+</details>
+</div>
 </div></section>
-<section class="band tint" id="running-intervals"><div class="wrap split detail">
-  <div><p class="cap">running-intervals</p><h2>Intervals and plan vs actual</h2><p class="mt">Finds your reps and recoveries automatically, then shows how consistent they were. Tell it the workout you planned and it checks every step against its target.</p>
-    <div class="ask"><span class="cap">Ask it</span><p>&ldquo;Plan was 6x(800m @3:45/km, 90s jog). Did I hit it?&rdquo;</p></div>
-    <p class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></p></div>
-  <div><h3>What you get</h3><ul class="gets"><li>Each rep&#x27;s time, pace and heart rate</li><li>Consistency and fade from first to last rep</li><li>Heart-rate recovery between reps</li><li>Each planned step marked on target, faster or slower</li></ul>
-    <div class="ctas"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-intervals.zip">Download running-intervals.zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-intervals/SKILL.md">Read SKILL.md</a></div>
-    <div class="prompt cmd"><span>npx skills add PietroPavesi/athlete-skills --skill running-intervals</span><button type="button">Copy</button></div>
-    <p class="note">The zip is for the Claude apps: upload it under Settings, Capabilities, Skills, with code execution on.</p></div>
+<section><div class="wrap">
+  <h2>What you get back</h2>
+  <p class="lede">Sunday long run, 13 km. Scripts computed every number; the assistant wrote the explanation.</p>
+  <div class="example"><div><b>Pacing score 98 out of 100</b><p>Every km within a couple of seconds of 5:21.</p></div><div><b>Heart-rate drift 3.4%</b><p>Heart rate rose from about 153 to 158 bpm at the same pace between the two halves.</p></div><div><b>No threshold estimate</b><p>There were no hard efforts in this run, so the skill says so instead of guessing.</p></div></div>
+  <p class="note" style="margin-top:14px">Example output from a synthetic test file.</p>
 </div></section>
-<section class="band" id="running-training-load"><div class="wrap split detail">
-  <div><p class="cap">running-training-load</p><h2>Training load</h2><p class="mt">Looks across weeks of running to show whether your volume and load are building steadily, jumping, or dropping.</p>
-    <div class="ask"><span class="cap">Ask it</span><p>&ldquo;Using my last 8 weeks on Strava, is my load building too fast?&rdquo;</p></div>
-    <p class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></p></div>
-  <div><h3>What you get</h3><ul class="gets"><li>Weekly distance, time, longest run and load</li><li>Last 7 days vs your 4-week average</li><li>Monotony (how similar your days are)</li><li>Pace and efficiency trends over time</li></ul>
-    <div class="ctas"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-training-load.zip">Download running-training-load.zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-training-load/SKILL.md">Read SKILL.md</a></div>
-    <div class="prompt cmd"><span>npx skills add PietroPavesi/athlete-skills --skill running-training-load</span><button type="button">Copy</button></div>
-    <p class="note">The zip is for the Claude apps: upload it under Settings, Capabilities, Skills, with code execution on.</p></div>
-</div></section>
-<section class="band tint" id="running-threshold"><div class="wrap split detail">
-  <div><p class="cap">running-threshold</p><h2>Threshold pace</h2><p class="mt">Estimates the pace you could hold for roughly 30 to 60 minutes, from hard efforts in your files or from two or more recent race results.</p>
-    <div class="ask"><span class="cap">Ask it</span><p>&ldquo;I ran 5k in 20:10 and 10k in 42:30. What&#x27;s my threshold pace?&rdquo;</p></div>
-    <p class="chips"><span>Files</span><span>Strava</span><span>Text</span></p></div>
-  <div><h3>What you get</h3><ul class="gets"><li>Critical speed from your best 3- and 12-minute efforts</li><li>Critical speed and D&#x27; from race results, with how well each fits</li><li>VDOT and a 60-minute race pace for reference</li><li>Says so when the data has no hard efforts</li></ul>
-    <div class="ctas"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-threshold.zip">Download running-threshold.zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-threshold/SKILL.md">Read SKILL.md</a></div>
-    <div class="prompt cmd"><span>npx skills add PietroPavesi/athlete-skills --skill running-threshold</span><button type="button">Copy</button></div>
-    <p class="note">The zip is for the Claude apps: upload it under Settings, Capabilities, Skills, with code execution on.</p></div>
-</div></section>
-<section class="band" id="running-race-review"><div class="wrap split detail">
-  <div><p class="cap">running-race-review</p><h2>Race review</h2><p class="mt">Shows where a race was won or lost: at each split, how far ahead or behind an even run at your goal pace you were, and how pace and heart rate changed by quarter.</p>
-    <div class="ask"><span class="cap">Ask it</span><p>&ldquo;Here&#x27;s my half marathon. I wanted 1:45. Where did it go wrong?&rdquo;</p></div>
-    <p class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></p></div>
-  <div><h3>What you get</h3><ul class="gets"><li>Finish time vs goal</li><li>Time ahead or behind goal pace at every split</li><li>First vs second half, pace and heart rate by quarter</li><li>Fade, fastest and slowest split, time stopped</li></ul>
-    <div class="ctas"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-race-review.zip">Download running-race-review.zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-race-review/SKILL.md">Read SKILL.md</a></div>
-    <div class="prompt cmd"><span>npx skills add PietroPavesi/athlete-skills --skill running-race-review</span><button type="button">Copy</button></div>
-    <p class="note">The zip is for the Claude apps: upload it under Settings, Capabilities, Skills, with code execution on.</p></div>
-</div></section>
-<section class="band tint" id="running-calculators"><div class="wrap split detail">
-  <div><p class="cap">running-calculators</p><h2>Calculators</h2><p class="mt">Quick what-if numbers with published formulas, each named in the answer.</p>
-    <div class="ask"><span class="cap">Ask it</span><p>&ldquo;If I can run 10k in 42:30, what could I run for a half?&rdquo;</p></div>
-    <p class="chips"><span>Text</span></p></div>
-  <div><h3>What you get</h3><ul class="gets"><li>Pace and speed conversion, finish times</li><li>Race prediction (Riegel), critical speed, VDOT</li><li>Heart-rate zones (max or heart-rate reserve)</li><li>Pace-based training stress, sweat rate</li></ul>
-    <div class="ctas"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-calculators.zip">Download running-calculators.zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-calculators/SKILL.md">Read SKILL.md</a></div>
-    <div class="prompt cmd"><span>npx skills add PietroPavesi/athlete-skills --skill running-calculators</span><button type="button">Copy</button></div>
-    <p class="note">The zip is for the Claude apps: upload it under Settings, Capabilities, Skills, with code execution on.</p></div>
-</div></section>
-<section class="band"><div class="wrap"><h2>What you can give it</h2><div class="inputs mt"><div><h3>Files</h3><p>FIT, GPX, TCX or CSV exported from your watch, bike computer or app.</p></div><div><h3>Strava</h3><p>Through the Strava connector in your assistant. Your own activities only.</p></div><div><h3>Screenshots and photos</h3><p>Watch screens, lap tables, machine displays, results pages. Values are read into a table you confirm; unreadable ones stay blank.</p></div><div><h3>Text</h3><p>Splits or a workout typed or pasted in plain words.</p></div></div><p class="note">A screenshot or a typed split list gives fewer details than a file. The assistant tells you which metrics need second-by-second data, like heart-rate drift.</p><h2 class="mt">Try asking</h2><div class="prompts mt"><div class="prompt"><span>Here&#x27;s this morning&#x27;s FIT file. How even were my intervals?</span><button type="button">Copy</button></div><div class="prompt"><span>Using my Strava runs from the last 8 weeks, is my load building too fast?</span><button type="button">Copy</button></div><div class="prompt"><span>This is a photo of my treadmill screen after the tempo run. What was my pace per km?</span><button type="button">Copy</button></div><div class="prompt"><span>My splits were 4:45, 4:41, 4:50, 4:58, 5:06. Did I go out too fast?</span><button type="button">Copy</button></div><div class="prompt"><span>Here&#x27;s my half marathon. I wanted 1:45. Where did it go wrong?</span><button type="button">Copy</button></div><div class="prompt"><span>I ran 5k in 20:10 and 10k in 42:30. What could I run for a half?</span><button type="button">Copy</button></div></div></div></section><section class="band red" id="install"><div class="wrap split">
-  <div><h2>Install</h2><p class="mt">Free and open source, MIT licence. Copy the command for the tool you use. You only get this sport, not the whole library.</p></div>
-  <div>
-    <p class="cmdlabel">Claude Code: add the library once</p><div class="prompt cmd"><span>/plugin marketplace add PietroPavesi/athlete-skills</span><button type="button">Copy</button></div><p class="cmdlabel">Claude Code: install the running skills only</p><div class="prompt cmd"><span>/plugin install running@athlete-skills</span><button type="button">Copy</button></div><p class="cmdlabel">Other coding agents (skills CLI): one skill</p><div class="prompt cmd"><span>npx skills add PietroPavesi/athlete-skills --skill running-session-review</span><button type="button">Copy</button></div>
-    <h3 class="mt">Claude apps (claude.ai, desktop)</h3><p>Use the download button of the skill you want above, then upload the zip under Settings, Capabilities, Skills. Code execution must be on. Or add <code>PietroPavesi/athlete-skills</code> as a plugin marketplace under Customize, Plugins.</p>
-    <h3>Any assistant that runs Python</h3><p>Upload a skill folder and ask it to follow <code>SKILL.md</code>.</p>
+<section><div class="wrap two">
+  <div><h2>Details</h2><p class="lede">Inputs, methods and common questions.</p></div>
+  <div class="fold">
+    <details><summary>What you can give it</summary><div><table><tr><td>Files</td><td>FIT, GPX, TCX or CSV exported from your watch, bike computer or app.</td></tr><tr><td>Strava</td><td>Through the Strava connector in your assistant. Your own activities only.</td></tr><tr><td>Screenshots and photos</td><td>Watch screens, lap tables, machine displays, results pages. Values are read into a table you confirm; unreadable ones stay blank.</td></tr><tr><td>Text</td><td>Splits or a workout typed or pasted in plain words.</td></tr></table><p class="note" style="margin-top:12px">A screenshot or a typed split list gives fewer details than a file. The assistant tells you which metrics need second-by-second data, like heart-rate drift.</p></div></details>
+    <details><summary>Methods</summary><div><table><tr><td>Interval detection</td><td>Device laps when they alternate fast and slow, otherwise a two-group split of smoothed speed. Boundaries within about 10 seconds.</td></tr><tr><td>Pacing score</td><td>100 minus 10 x the variation of split pace (%). Our own rule of thumb, not a standard.</td></tr><tr><td>Grade-adjusted pace</td><td>Energy cost of running on slopes from Minetti et al. (2002).</td></tr><tr><td>Heart-rate drift</td><td>Speed per heartbeat in the first vs second half of the steady part, after a 10-minute warm-up.</td></tr><tr><td>Threshold estimate</td><td>Critical speed from best 3-minute and 12-minute efforts. Only as good as how hard those were.</td></tr><tr><td>Training load</td><td>Strava relative effort, or Edwards TRIMP with your max heart rate, or moving minutes.</td></tr><tr><td>Plan vs actual</td><td>Device laps when they match the plan; otherwise each work/rest boundary snaps to the sharpest nearby change in speed.</td></tr><tr><td>Race review</td><td>Splits scaled to the race distance, compared with an even run at goal pace.</td></tr><tr><td>Race prediction</td><td>Riegel&#x27;s formula, or your own exponent fitted to two or more results.</td></tr><tr><td>Critical speed from races</td><td>Linear distance-time model fitted to your results.</td></tr><tr><td>VDOT</td><td>Daniels and Gilbert (1979) equations.</td></tr><tr><td>Heart-rate zones</td><td>50 to 100% of max heart rate, or of heart-rate reserve (Karvonen).</td></tr></table></div></details>
+    <details><summary>Does it work with treadmill runs?</summary><p>Yes, from the file or a photo of the screen. Treadmill distance depends on calibration, so pace is only as accurate as the machine.</p></details><details><summary>Is this medical advice?</summary><p>No. The skills give training insight only. If something hurts or your heart rate behaves strangely, talk to a doctor or physio.</p></details><details><summary>Where does my data go?</summary><p>The scripts run inside your assistant&#x27;s code sandbox and send nothing anywhere else. They never print GPS coordinates, and can blank GPS near your home before you share a file.</p></details><details><summary>Can I use Strava data?</summary><p>Yes, for analysing your own activities. Strava&#x27;s API terms do not allow using its data to train AI models, which these skills don&#x27;t do.</p></details>
   </div>
 </div></section>
-<section class="band"><div class="wrap split"><div><h2>Methods</h2><p class="mt lede">Every method is written down, so you can check it.</p></div><div class="scroll"><table><thead><tr><th>Metric</th><th>How it is computed</th></tr></thead><tbody><tr><td>Interval detection</td><td>Device laps when they alternate fast and slow, otherwise a two-group split of smoothed speed. Boundaries within about 10 seconds.</td></tr><tr><td>Pacing score</td><td>100 minus 10 x the variation of split pace (%). Our own rule of thumb, not a standard.</td></tr><tr><td>Grade-adjusted pace</td><td>Energy cost of running on slopes from Minetti et al. (2002).</td></tr><tr><td>Heart-rate drift</td><td>Speed per heartbeat in the first vs second half of the steady part, after a 10-minute warm-up.</td></tr><tr><td>Threshold estimate</td><td>Critical speed from best 3-minute and 12-minute efforts. Only as good as how hard those were.</td></tr><tr><td>Training load</td><td>Strava relative effort, or Edwards TRIMP with your max heart rate, or moving minutes.</td></tr><tr><td>Plan vs actual</td><td>Device laps when they match the plan; otherwise each work/rest boundary snaps to the sharpest nearby change in speed.</td></tr><tr><td>Race review</td><td>Splits scaled to the race distance, compared with an even run at goal pace.</td></tr><tr><td>Race prediction</td><td>Riegel&#x27;s formula, or your own exponent fitted to two or more results.</td></tr><tr><td>Critical speed from races</td><td>Linear distance-time model fitted to your results.</td></tr><tr><td>VDOT</td><td>Daniels and Gilbert (1979) equations.</td></tr><tr><td>Heart-rate zones</td><td>50 to 100% of max heart rate, or of heart-rate reserve (Karvonen).</td></tr></tbody></table></div></div></section><section class="band tint"><div class="wrap split"><div><h2>Questions</h2></div><div class="faq"><details><summary>Does it work with treadmill runs?</summary><p>Yes, from the file or a photo of the screen. Treadmill distance depends on calibration, so pace is only as accurate as the machine.</p></details><details><summary>Is this medical advice?</summary><p>No. The skills give training insight only. If something hurts or your heart rate behaves strangely, talk to a doctor or physio.</p></details><details><summary>Where does my data go?</summary><p>The scripts run inside your assistant&#x27;s code sandbox and send nothing anywhere else. They never print GPS coordinates, and can blank GPS near your home before you share a file.</p></details><details><summary>Can I use Strava data?</summary><p>Yes, for analysing your own activities. Strava&#x27;s API terms do not allow using its data to train AI models, which these skills don&#x27;t do.</p></details></div></div></section></main>
-<footer class="band"><div class="wrap">
-  <div><a class="brand" href="../index.html"><i></i>Athlete Skills</a><p class="small mt">Sport skills for AI assistants. Independent project. Not affiliated with Strava, HYROX or any assistant provider.</p></div>
-  <div><h3>Sports</h3><ul><li><a href="../running/index.html">Running</a></li><li><a href="../cycling/index.html">Cycling</a></li><li><a href="../hyrox-format/index.html">Hyrox-format</a></li></ul></div>
-  <div><h3>Code</h3><ul><li><a href="https://github.com/PietroPavesi/athlete-skills">GitHub repository</a></li><li><a href="https://github.com/PietroPavesi/athlete-skills/releases/latest">Latest release</a></li><li><a href="https://github.com/PietroPavesi/athlete-skills/blob/main/LICENSE">MIT licence</a></li></ul></div>
-  <div><h3>About</h3><ul><li><a href="https://agentskills.io">Agent Skills format</a></li><li><a href="https://www.strava.com/legal/api">Strava API terms</a></li></ul></div>
+</main>
+<footer><div class="wrap">
+  <p>Athlete Skills. Independent, open source, MIT licence. Not affiliated with Strava, HYROX or any assistant provider. Training insight only, never medical advice.</p>
+  <nav><a href="https://github.com/PietroPavesi/athlete-skills">GitHub</a><a href="https://github.com/PietroPavesi/athlete-skills/releases/latest">Latest release</a><a href="https://github.com/PietroPavesi/athlete-skills/blob/main/LICENSE">Licence</a><a href="https://agentskills.io">Agent Skills format</a><a href="https://www.strava.com/legal/api">Strava API terms</a></nav>
 </div></footer>
 <script>
-{
-  document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',async()=>{
-    const t=b.parentElement.querySelector('span').textContent;
-    try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}
-    setTimeout(()=>{b.textContent='Copy';},1800);
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.parentElement.querySelector('code').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select it';}
+  setTimeout(()=>{b.textContent='Copy';},1600);
+}));
+document.querySelectorAll('.tabs').forEach(tl=>{
+  const tabs=[...tl.querySelectorAll('button')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
   }));
-}
+});
 </script>
 </body>
 </html>

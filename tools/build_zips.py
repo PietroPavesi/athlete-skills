@@ -30,6 +30,13 @@ def main():
                             p = os.path.join(base, f)
                             z.write(p, os.path.join(name, os.path.relpath(p, src)))
             print("built", os.path.relpath(out, ROOT))
+        # one download with every skill zip of this sport, for uploading in the Claude apps
+        bundle = os.path.join(dist, f"{sport}-skills.zip")
+        names = [n for n in sorted(os.listdir(sdir)) if os.path.isfile(os.path.join(sdir, n, "SKILL.md"))]
+        with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as z:
+            for n in names:
+                z.write(os.path.join(dist, f"{n}.zip"), f"{sport}-skills/{n}.zip")
+        print("built", os.path.relpath(bundle, ROOT))
 
 
 if __name__ == "__main__":
