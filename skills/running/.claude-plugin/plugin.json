@@ -1,7 +1,7 @@
 {
   "name": "running",
   "description": "Running analysis skills for your own data: session review, intervals and plan vs actual, training load, threshold pace, race review, calculators.",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "author": {
     "name": "PietroPavesi"
   },

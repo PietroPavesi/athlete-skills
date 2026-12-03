@@ -165,4 +165,14 @@ SKILLS = {
               ("Work to rest", "How dense the session was.")],
         notes=["Works from notes, a whiteboard photo or watch laps.",
                "Values read from photos are confirmed with you first."]),
+    "hyrox-race-briefing": dict(
+        how="The tools in this skill let your AI turn your venue map into a start-to-finish walkthrough of race day: where every run, Roxzone and station is, what the map leaves open, and when you need to be where. It checks the stations against the standard order and adds your own pacing targets and wave time.",
+        tagline="Your venue map turned into a race-day plan.",
+        caps=[("Station order", "Checks all 8 stations are on the map, in the standard order."),
+              ("Walkthrough", "Every segment from start to finish, with where it is."),
+              ("Open questions", "What the map and event information don't answer."),
+              ("Timeline", "Arrival, start and planned finish from your wave time and plan.")],
+        notes=["You upload the map and paste the event information. The skill does not browse the organiser's website.",
+               "Anything read from the drawing rather than written on it is marked as inferred.",
+               "Rules, weights, laps and times come only from what you share, never from memory."]),
 }

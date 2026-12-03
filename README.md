@@ -21,7 +21,7 @@ One repository, one plugin per sport. Install only the sport you need, or a sing
 |---|---|---|
 | Running | session review, intervals and plan vs actual, training load, threshold, race review, calculators | [skills/running](skills/running) |
 | Cycling | ride review, climbs, power profile, training load, indoor workout check, calculators | [skills/cycling](skills/cycling) |
-| Hyrox-format racing | race review, sim progress, race pacing plan, station sessions | [skills/hyrox-format](skills/hyrox-format) |
+| Hyrox-format racing | race review, sim progress, race pacing plan, station sessions, race-day briefing | [skills/hyrox-format](skills/hyrox-format) |
 | Swimming, triathlon, strength | | Planned |
 
 ## Install

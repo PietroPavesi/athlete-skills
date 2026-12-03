@@ -55,6 +55,9 @@ DETAILS = {
   ("hyrox-station-session", "Station session", "Reviews a station or strength-endurance workout from your notes, a whiteboard photo or watch laps.",
    "5 rounds of 25 wall balls and 500 m ski. Did I slow down?",
    ["Time per rep, per 10 m or per 500 m for every set", "Slowdown from first to last set", "Consistency across sets", "Work-to-rest ratio"], [F, S, P, T]),
+  ("hyrox-race-briefing", "Race briefing", "Turns the venue map you upload and the event information you paste into a race-day plan: what happens where, what to check and when.",
+   "Here's the venue map for my race and my wave time. Walk me through race day.",
+   ["Station order and a start-to-finish walkthrough of the venue", "Water, medic and crossing points from the map", "Open questions for the official briefing", "Your pacing targets and a timeline from your wave time"], [F, P, T]),
  ],
 }
 
@@ -186,8 +189,8 @@ hy_pic = ('<div class="strip" aria-hidden="true">' + "".join(
 
 HYX = dict(
     slug="hyrox-format", repo="athlete-skills-hyrox-format", name="Hyrox-format", title="Athlete Skills: Hyrox-format",
-    desc="Sport skills that help AI assistants analyse your own Hyrox-format races and sims: runs, stations, Roxzone, progress, pacing plans and station sessions.",
-    h1="Hyrox-format racing", lede="Every run, station and Roxzone, your progress across sims, a pacing plan for your goal time and your station sessions, from watch laps, Strava, a photo or typed splits.",
+    desc="Sport skills that help AI assistants analyse your own Hyrox-format races and sims: runs, stations, Roxzone, progress, pacing plans, station sessions and race-day briefings.",
+    h1="Hyrox-format racing", lede="Every run, station and Roxzone, your progress across sims, a pacing plan for your goal time, your station sessions and a race-day briefing from your venue map, from watch laps, Strava, a photo or typed splits.",
     pic_cap="Saturday sim, 16 laps. Time per segment",
     picture=hy_pic,
     findings=[("1:18:07 total, 54% running", "Stations took 35:55; Roxzone was inside the run laps."),
@@ -196,14 +199,16 @@ HYX = dict(
     skills=[("race-review", "Time per run and station, Roxzone, SkiErg and row pace, wall-ball rate, run fade, which stations slowed the next run.", "v0.2"),
             ("sim-progress", "Compares races and sims segment by segment: biggest improvements, least improved, fade over time.", "v0.2"),
             ("race-pacing-plan", "Target splits and cumulative checkpoints for your goal time, scaled from your own past races and sims.", "v0.2"),
-            ("station-session", "Sets, time per rep or per distance, slowdown across sets and work-to-rest ratio, from notes, a photo or watch laps.", "v0.2")],
+            ("station-session", "Sets, time per rep or per distance, slowdown across sets and work-to-rest ratio, from notes, a photo or watch laps.", "v0.2"),
+            ("race-briefing", "Race-day walkthrough from your venue map and the event information you paste: station order, open questions, targets and timeline.", "v0.3")],
     input_note="The skills compare you only with your own races, sims and targets. They don't invent typical or elite split times.",
     prompts=["Here's a screenshot of my results page. Where did I lose the most time?",
              "Compare my three sims from this autumn. What improved and what didn't?",
              "These are my watch laps from Saturday's sim. How bad was my run fade?",
              "Run 1 4:31, SkiErg 4:20, Run 2 4:52 ... which station hurts my next run most?",
              "I want to go under 1:20 next month. What splits should I aim for?",
-             "Photo of today's whiteboard: 5 rounds of 25 wall balls and 500 m ski. Did I slow down?"],
+             "Photo of today's whiteboard: 5 rounds of 25 wall balls and 500 m ski. Did I slow down?",
+             "Here's the venue map and my wave time. Walk me through race day."],
     methods=[("Run pace", "Run lap time over a nominal 1 km. Indoor GPS distance is shown but not used."),
              ("Station rates", "SkiErg and row per 500 m, wall balls per rep, carries and lunges per 10 m."),
              ("Roxzone", "From separate laps, a Roxzone row, or total time minus all segments."),
@@ -211,8 +216,10 @@ HYX = dict(
              ("Station cost", "How much slower the next run was than your own fade trend predicts."),
              ("Progress", "Segment-by-segment difference between races or sims, oldest first."),
              ("Pacing plan", "Each segment's average share of your past total time, scaled to the goal."),
-             ("Station sessions", "Time per rep, per 10 m or per 500 m per set; last vs first set, trend and variation.")],
-    faq=[("My watch laps don't match the 16-lap pattern.", "The skill shows your lap list with time, distance and heart rate, and agrees the mapping with you before computing anything.")],
+             ("Station sessions", "Time per rep, per 10 m or per 500 m per set; last vs first set, trend and variation."),
+             ("Race briefing", "Your map transcription checked against the standard station order; anything the map and event information don't show becomes a question, never a guess.")],
+    faq=[("My watch laps don't match the 16-lap pattern.", "The skill shows your lap list with time, distance and heart rate, and agrees the mapping with you before computing anything."),
+         ("Can the race briefing look up my event online?", "No. The organiser's terms don't allow automated access or AI use of their site, so the skill links you to your event page and you paste or screenshot what you need. It never fills in rules, weights, laps or times from memory.")],
     disclaimer="Independent project, not affiliated with, endorsed by or sponsored by HYROX. The name only describes the race format.",
 )
 

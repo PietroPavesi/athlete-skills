@@ -29,6 +29,7 @@ It is built for one athlete looking at their own data. It is not a coaching plat
 | `hyrox-sim-progress` | Am I getting better? Compares any number of races or sims segment by segment, biggest improvements, least improved, run fade over time | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-sim-progress.zip) |
 | `hyrox-race-pacing-plan` | What splits should I aim for? Target splits and cumulative checkpoints for your goal time, scaled from your own past races and sims, not from other people's averages | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-race-pacing-plan.zip) |
 | `hyrox-station-session` | How did my station work go? Sets, time per rep or per distance, slowdown across sets, consistency and work-to-rest ratio, from your notes, a whiteboard photo or watch laps | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-station-session.zip) |
+| `hyrox-race-briefing` | What happens where on race day? Station order and a start-to-finish walkthrough from the venue map you upload, water and other points, open questions for the official briefing, your pacing targets and a timeline from your wave time. Event information comes from what you paste, not from the organiser's website | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-race-briefing.zip) |
 
 ## What you can give it
 

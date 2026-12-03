@@ -77,6 +77,41 @@ def test_station_session():
     assert d["exercises"][1]["unit"] == "per 500 m"
 
 
+VENUE = """item,kind,where,detail,source
+Start,start,bottom left corner,,map
+Running track,run,outer loop around the hall,counter-clockwise,inferred
+Roxzone in,rox_in,centre left,,map
+Roxzone out,rox_out,centre right,,map
+1 SkiErg,station,centre lane top,,map
+2 Sled Push,station,centre lane,,map
+3 Sled Pull,station,centre lane,,map
+4 Burpee Broad Jumps,station,right lane,,map
+5 Row,station,right lane,,map
+6 Farmers Carry,station,top right,,map
+7 Sandbag Lunges,station,top lane,,map
+Water,water,next to Roxzone out,,map
+Finish,finish,bottom right,,map
+"""
+
+
+def test_race_briefing():
+    d = tempfile.mkdtemp()
+    venue, event, plan = (os.path.join(d, n) for n in ("venue.csv", "event.csv", "plan.json"))
+    open(venue, "w").write(VENUE)
+    open(event, "w").write("key,value,source\nCheck-in,opens 60 min before your wave,event\n")
+    subprocess.run([sys.executable, os.path.join(ROOT, "skills", "hyrox-format", "hyrox-race-briefing", "scripts",
+                    "hyrox_plan.py"), "--goal", "1:20:00", s("hyrox_splits_sim1.csv"), "--json", plan], check=True,
+                   capture_output=True)
+    out, r = run_in("hyrox-race-briefing", "race_briefing.py", venue, "--event", event, "--plan", plan,
+                    "--wave", "10:40", "--arrive", "60")
+    assert r["stations_missing"] == ["Wall Balls"] and r["standard_order"] and not r["problems"]
+    segs = [w["segment"] for w in r["walkthrough"]]
+    assert segs[0] == "Start" and segs[-1] == "Finish" and segs.count("Roxzone in") == 8
+    assert any("laps" in q for q in r["open_questions"]) and any("Wall Balls" in q for q in r["open_questions"])
+    assert r["timeline"]["Arrive"] == "09:40" and r["timeline"]["Planned finish"] == "12:00"
+    assert "(inferred)" in out
+
+
 if __name__ == "__main__":
     setup_module()
     bad = 0

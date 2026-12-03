@@ -75,6 +75,11 @@ SKILLS = {
         ],
         "hyrox-station-session": [
             "station_session.py"
+        ],
+        "hyrox-race-briefing": [
+            "hyrox_analyze.py",
+            "hyrox_plan.py",
+            "race_briefing.py"
         ]
     }
 }

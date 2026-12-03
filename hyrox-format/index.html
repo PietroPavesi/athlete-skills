@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Athlete Skills: Hyrox-format</title>
-<meta name="description" content="Sport skills that help AI assistants analyse your own Hyrox-format races and sims: runs, stations, Roxzone, progress, pacing plans and station sessions.">
+<meta name="description" content="Sport skills that help AI assistants analyse your own Hyrox-format races and sims: runs, stations, Roxzone, progress, pacing plans, station sessions and race-day briefings.">
 <link rel="canonical" href="https://pietropavesi.github.io/athlete-skills/hyrox-format/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athlete Skills">
 <meta property="og:title" content="Athlete Skills: Hyrox-format">
-<meta property="og:description" content="Sport skills that help AI assistants analyse your own Hyrox-format races and sims: runs, stations, Roxzone, progress, pacing plans and station sessions.">
+<meta property="og:description" content="Sport skills that help AI assistants analyse your own Hyrox-format races and sims: runs, stations, Roxzone, progress, pacing plans, station sessions and race-day briefings.">
 <meta property="og:url" content="https://pietropavesi.github.io/athlete-skills/hyrox-format/">
 <meta property="og:image" content="https://pietropavesi.github.io/athlete-skills/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,19 +34,19 @@
     <a class="hide-m" href="../about/index.html">About</a>
     <a class="nbtn hide-s" href="https://github.com/PietroPavesi/athlete-skills" target="_blank" rel="noopener">GitHub</a>
     <details class="menu dl"><summary class="nbtn solid">Download</summary><div class="drop">
-      <a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/athlete-skills-all.zip" target="_blank" rel="noopener"><b>All skills</b><small>16 skills, every sport</small></a>
-      <a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-skills.zip" target="_blank" rel="noopener"><b>Running</b><small>6 skills</small></a><a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-skills.zip" target="_blank" rel="noopener"><b>Cycling</b><small>6 skills</small></a><a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-format-skills.zip" target="_blank" rel="noopener"><b>Hyrox-format</b><small>4 skills</small></a>
+      <a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/athlete-skills-all.zip" target="_blank" rel="noopener"><b>All skills</b><small>17 skills, every sport</small></a>
+      <a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-skills.zip" target="_blank" rel="noopener"><b>Running</b><small>6 skills</small></a><a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-skills.zip" target="_blank" rel="noopener"><b>Cycling</b><small>6 skills</small></a><a href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-format-skills.zip" target="_blank" rel="noopener"><b>Hyrox-format</b><small>5 skills</small></a>
       <p>Each download holds one zip per skill. The Claude app takes one skill zip at a time: unpack, then upload each under Settings, Capabilities, Skills.</p>
     </div></details></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
 </div></header>
 <main>
 <section class="first hero"><div class="grid-bg"></div>
 <div class="art"><picture><source type="image/avif" srcset="../assets/hero-hyrox-600.avif 600w, ../assets/hero-hyrox-896.avif 896w" sizes="(max-width:820px) 100vw, 45vw"><source type="image/webp" srcset="../assets/hero-hyrox-600.webp 600w, ../assets/hero-hyrox-896.webp 896w" sizes="(max-width:820px) 100vw, 45vw"><img src="../assets/hero-hyrox-896.jpg" srcset="../assets/hero-hyrox-600.jpg 600w, ../assets/hero-hyrox-896.jpg 896w" sizes="(max-width:820px) 100vw, 45vw" width="896" height="1200" fetchpriority="high" decoding="async" alt="Motion-blurred athlete pushing a weighted sled, in orange and black"></picture></div><div class="wrap">
-  <div class="coord"><span><b>00 // HYROX-FORMAT</b> &nbsp;4 skills &middot; v0.3</span><span class="hide-s">Athlete data. AI skills.</span></div>
+  <div class="coord"><span><b>00 // HYROX-FORMAT</b> &nbsp;5 skills &middot; v0.3</span><span class="hide-s">Athlete data. AI skills.</span></div>
   <h1>Hyrox-format racing</h1>
-  <p class="lede">Every run, station and Roxzone, your progress across sims, a pacing plan for your goal time and your station sessions, from watch laps, Strava, a photo or typed splits.</p>
+  <p class="lede">Every run, station and Roxzone, your progress across sims, a pacing plan for your goal time, your station sessions and a race-day briefing from your venue map, from watch laps, Strava, a photo or typed splits.</p>
   <div class="install">
-  <div class="head"><h3>Install all 4 hyrox-format skills</h3><div class="tabs" role="tablist"><button type="button" role="tab" id="t-hyroxformat-code" aria-controls="p-hyroxformat-code" aria-selected="true">Claude Code</button><button type="button" role="tab" id="t-hyroxformat-app" aria-controls="p-hyroxformat-app" aria-selected="false">Claude app</button><button type="button" role="tab" id="t-hyroxformat-other" aria-controls="p-hyroxformat-other" aria-selected="false">Other agents</button></div></div>
+  <div class="head"><h3>Install all 5 hyrox-format skills</h3><div class="tabs" role="tablist"><button type="button" role="tab" id="t-hyroxformat-code" aria-controls="p-hyroxformat-code" aria-selected="true">Claude Code</button><button type="button" role="tab" id="t-hyroxformat-app" aria-controls="p-hyroxformat-app" aria-selected="false">Claude app</button><button type="button" role="tab" id="t-hyroxformat-other" aria-controls="p-hyroxformat-other" aria-selected="false">Other agents</button></div></div>
   <div class="pane" id="p-hyroxformat-code" role="tabpanel">
     <div class="cmd"><code>/plugin marketplace add PietroPavesi/athlete-skills</code><button type="button" data-copy>Copy</button></div>
     <div class="cmd"><code>/plugin install hyrox-format@athlete-skills</code><button type="button" data-copy>Copy</button></div>
@@ -55,10 +55,10 @@
   <div class="pane" id="p-hyroxformat-app" role="tabpanel" hidden>
     <ol><li>In claude.ai or the desktop app, open <b>Customize, Plugins</b> and add the marketplace <code>PietroPavesi/athlete-skills</code>.</li>
     <li>Install <b>hyrox-format</b>.</li></ol>
-    <p class="note">Or upload skills one by one: <a class="u" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-format-skills.zip" target="_blank" rel="noopener"><b>download all 4 zips</b></a> in one file, unpack it, and upload each zip under Settings, Capabilities, Skills. Code execution must be on.</p>
+    <p class="note">Or upload skills one by one: <a class="u" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/hyrox-format-skills.zip" target="_blank" rel="noopener"><b>download all 5 zips</b></a> in one file, unpack it, and upload each zip under Settings, Capabilities, Skills. Code execution must be on.</p>
   </div>
   <div class="pane" id="p-hyroxformat-other" role="tabpanel" hidden>
-    <div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill hyrox-race-review --skill hyrox-sim-progress --skill hyrox-race-pacing-plan --skill hyrox-station-session</code><button type="button" data-copy>Copy</button></div>
+    <div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill hyrox-race-review --skill hyrox-sim-progress --skill hyrox-race-pacing-plan --skill hyrox-station-session --skill hyrox-race-briefing</code><button type="button" data-copy>Copy</button></div>
     <p class="note">For Claude Code, Cursor, Codex and other agents that read Agent Skills, through the open-source <a class="u" href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a> (Node.js 22 or later). Any assistant that runs Python can also use an unpacked skill folder.</p>
   </div>
 </div>
@@ -92,6 +92,12 @@
   <ul class="caps"><li>Rates</li><li>Slowdown</li><li>Consistency</li><li>Work to rest</li></ul>
   <span class="go">4 tools &middot; Open &rarr;</span>
 </a>
+<a class="scard" href="hyrox-race-briefing/index.html">
+  <span class="num">05</span>
+  <h3>Race briefing</h3><p>Your venue map turned into a race-day plan.</p>
+  <ul class="caps"><li>Station order</li><li>Walkthrough</li><li>Open questions</li><li>Timeline</li></ul>
+  <span class="go">4 tools &middot; Open &rarr;</span>
+</a>
 </div>
 </div></section>
 <section><div class="wrap">
@@ -104,8 +110,8 @@
   <div><p class="label">03 // Details</p><h2>Details</h2><p class="lede">Inputs, methods and common questions.</p></div>
   <div class="fold">
     <details><summary>What you can give it</summary><div><table><tr><td>Files</td><td>FIT, GPX, TCX or CSV exported from your watch, bike computer or app.</td></tr><tr><td>Strava</td><td>Through the Strava connector in your assistant. Your own activities only.</td></tr><tr><td>Screenshots and photos</td><td>Watch screens, lap tables, machine displays, results pages. Values are read into a table you confirm; unreadable ones stay blank.</td></tr><tr><td>Text</td><td>Splits or a workout typed or pasted in plain words.</td></tr></table><p class="note" style="margin-top:12px">The skills compare you only with your own races, sims and targets. They don&#x27;t invent typical or elite split times.</p></div></details>
-    <details><summary>Methods</summary><div><table><tr><td>Run pace</td><td>Run lap time over a nominal 1 km. Indoor GPS distance is shown but not used.</td></tr><tr><td>Station rates</td><td>SkiErg and row per 500 m, wall balls per rep, carries and lunges per 10 m.</td></tr><tr><td>Roxzone</td><td>From separate laps, a Roxzone row, or total time minus all segments.</td></tr><tr><td>Run fade</td><td>Run 8 vs Run 1, trend in seconds per run, first four vs last four.</td></tr><tr><td>Station cost</td><td>How much slower the next run was than your own fade trend predicts.</td></tr><tr><td>Progress</td><td>Segment-by-segment difference between races or sims, oldest first.</td></tr><tr><td>Pacing plan</td><td>Each segment&#x27;s average share of your past total time, scaled to the goal.</td></tr><tr><td>Station sessions</td><td>Time per rep, per 10 m or per 500 m per set; last vs first set, trend and variation.</td></tr></table></div></details>
-    <details><summary>My watch laps don&#x27;t match the 16-lap pattern.</summary><p>The skill shows your lap list with time, distance and heart rate, and agrees the mapping with you before computing anything.</p></details><details><summary>Is this medical advice?</summary><p>No. The skills give training insight only. If something hurts or your heart rate behaves strangely, talk to a doctor or physio.</p></details><details><summary>Where does my data go?</summary><p>The scripts run inside your assistant&#x27;s code sandbox and send nothing anywhere else. They never print GPS coordinates, and can blank GPS near your home before you share a file.</p></details><details><summary>Can I use Strava data?</summary><p>Yes, for analysing your own activities. Strava&#x27;s API terms do not allow using its data to train AI models, which these skills don&#x27;t do.</p></details>
+    <details><summary>Methods</summary><div><table><tr><td>Run pace</td><td>Run lap time over a nominal 1 km. Indoor GPS distance is shown but not used.</td></tr><tr><td>Station rates</td><td>SkiErg and row per 500 m, wall balls per rep, carries and lunges per 10 m.</td></tr><tr><td>Roxzone</td><td>From separate laps, a Roxzone row, or total time minus all segments.</td></tr><tr><td>Run fade</td><td>Run 8 vs Run 1, trend in seconds per run, first four vs last four.</td></tr><tr><td>Station cost</td><td>How much slower the next run was than your own fade trend predicts.</td></tr><tr><td>Progress</td><td>Segment-by-segment difference between races or sims, oldest first.</td></tr><tr><td>Pacing plan</td><td>Each segment&#x27;s average share of your past total time, scaled to the goal.</td></tr><tr><td>Station sessions</td><td>Time per rep, per 10 m or per 500 m per set; last vs first set, trend and variation.</td></tr><tr><td>Race briefing</td><td>Your map transcription checked against the standard station order; anything the map and event information don&#x27;t show becomes a question, never a guess.</td></tr></table></div></details>
+    <details><summary>My watch laps don&#x27;t match the 16-lap pattern.</summary><p>The skill shows your lap list with time, distance and heart rate, and agrees the mapping with you before computing anything.</p></details><details><summary>Can the race briefing look up my event online?</summary><p>No. The organiser&#x27;s terms don&#x27;t allow automated access or AI use of their site, so the skill links you to your event page and you paste or screenshot what you need. It never fills in rules, weights, laps or times from memory.</p></details><details><summary>Is this medical advice?</summary><p>No. The skills give training insight only. If something hurts or your heart rate behaves strangely, talk to a doctor or physio.</p></details><details><summary>Where does my data go?</summary><p>The scripts run inside your assistant&#x27;s code sandbox and send nothing anywhere else. They never print GPS coordinates, and can blank GPS near your home before you share a file.</p></details><details><summary>Can I use Strava data?</summary><p>Yes, for analysing your own activities. Strava&#x27;s API terms do not allow using its data to train AI models, which these skills don&#x27;t do.</p></details>
   </div>
 </div></section>
 </main>

@@ -1,7 +1,7 @@
 {
   "name": "hyrox-format",
-  "description": "Hyrox-format race skills for your own data: race review, sim progress, race pacing plan, station sessions.",
-  "version": "0.3.2",
+  "description": "Hyrox-format race skills for your own data: race review, sim progress, race pacing plan, station sessions, race-day briefing.",
+  "version": "0.3.3",
   "author": {
     "name": "PietroPavesi"
   },

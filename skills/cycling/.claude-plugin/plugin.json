@@ -1,7 +1,7 @@
 {
   "name": "cycling",
   "description": "Cycling analysis skills for your own data: ride review, climbs, power profile, training load, indoor workout check, calculators.",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "author": {
     "name": "PietroPavesi"
   },

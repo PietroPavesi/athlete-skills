@@ -76,7 +76,7 @@ def header(pre, current=None):
     <a class="hide-m" href="{pre}about/index.html"{" aria-current=page" if current == "about" else ""}>About</a>
     <a class="nbtn hide-s" href="{REPO}">GitHub</a>
     <details class="menu dl"><summary class="nbtn solid">Download</summary><div class="drop">
-      <a href="{REL}/athlete-skills-all.zip"><b>All skills</b><small>16 skills, every sport</small></a>
+      <a href="{REL}/athlete-skills-all.zip"><b>All skills</b><small>17 skills, every sport</small></a>
       {"".join(f'<a href="{REL}/{p["slug"]}-skills.zip"><b>{esc(p["name"])}</b><small>{len(DETAILS[p["slug"]])} skills</small></a>' for p in SPORTS)}
       <p>Each download holds one zip per skill. The Claude app takes one skill zip at a time: unpack, then upload each under Settings, Capabilities, Skills.</p>
     </div></details></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
