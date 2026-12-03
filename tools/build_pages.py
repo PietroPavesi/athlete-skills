@@ -161,7 +161,7 @@ def skill_grid(sport, skills, pre=""):
         chips = "".join(f"<li>{esc(n)}</li>" for n, _ in k["caps"])
         out.append(f"""<a class="scard" href="{pre}{code}/index.html">
   <span class="num">{i + 1:02d}</span>
-  <h3>{esc(title)}</h3><p class="hook">{esc(k['hook'])}</p><p>{esc(k['tagline'])}</p>
+  <h3>{esc(title)}</h3><p>{esc(k['tagline'])}</p>
   <ul class="caps">{chips}</ul>
   <span class="go">{len(k['caps'])} tools &middot; Open &rarr;</span>
 </a>""")
@@ -192,6 +192,21 @@ def install_skill(sport, code, title):
 </div>"""
 
 
+SHARE = {"Files": "a watch or app file", "Strava": "your Strava activity", "Screenshots and photos": "a screenshot or photo",
+         "Text": "numbers typed as text"}
+
+
+def how_steps(ins, caps, explain):
+    share = [SHARE[i] for i in ins] if ins != ["Text"] else ["the numbers you want to try, typed or pasted as text"]
+    share_txt = (", ".join(share[:-1]) + " or " + share[-1]) if len(share) > 1 else share[0]
+    names = [n[0].lower() + n[1:] if not n[:2].isupper() else n for n, _ in caps]
+    comp = ", ".join(names[:-1]) + " and " + names[-1]
+    steps = [("Share", share_txt[0].upper() + share_txt[1:] + ". Values read from images are confirmed with you first." if "Screenshots and photos" in ins else share_txt[0].upper() + share_txt[1:] + "."),
+             ("Compute", f"Python scripts compute every number: {comp}. Same input, same result, every time."),
+             ("Explain", f"Your assistant explains {explain} Every number says where it came from.")]
+    return "".join(f'<div class="step"><span class="num">{i + 1:02d} &middot; {t}</span><p>{esc(x)}</p></div>' for i, (t, x) in enumerate(steps))
+
+
 def skill_page(p, idx):
     sp = p["slug"]
     skills = DETAILS[sp]
@@ -199,7 +214,7 @@ def skill_page(p, idx):
     k = SKILLS[code]
     tiles = "".join(f'<div class="tile"><span class="num">{i + 1:02d}</span><h3>{esc(n)}</h3><p>{esc(t)}</p></div>'
                     for i, (n, t) in enumerate(k["caps"]))
-    others = "".join(f'<a href="../{c}/index.html"><span>{esc(t)}</span><small>{esc(SKILLS[c]["hook"])}</small></a>'
+    others = "".join(f'<a href="../{c}/index.html"><span>{esc(t)}</span><small>{esc(SKILLS[c]["tagline"])}</small></a>'
                      for c, t, *_ in skills if c != code)
     o = [head(f"{title}: {p['name']} | Athlete Skills", f"{p['name']} {title.lower()}: {what}", "../../", f"{sp}/{code}/"),
          header("../../", sp)]
@@ -207,7 +222,6 @@ def skill_page(p, idx):
 {hero_art("../../", sp)}<div class="wrap">
   <div class="coord"><span><b>00 // <a href="../index.html">{esc(p['name'].upper())}</a></b> &nbsp;/ {esc(title)}</span><span class="hide-s">Athlete data. AI skills.</span></div>
   <h1>{esc(title)}</h1>
-  <p class="hook big">{esc(k['hook'])}</p>
   <p class="lede">{esc(what)}</p>
   {install_skill(sp, code, title)}
 </div></section>
@@ -215,14 +229,18 @@ def skill_page(p, idx):
   <p class="label">01 // What it does</p><h2>{len(k['caps'])} tools in one skill</h2>
   <div class="tiles">{tiles}</div>
 </div></section>
+<section><div class="wrap">
+  <p class="label">02 // How it works</p><h2>How it works</h2>
+  <div class="how">{how_steps(ins, k['caps'], k['explain'])}</div>
+</div></section>
 <section><div class="wrap two">
-  <div><p class="label">02 // Ask it</p><h2>Ask in plain words</h2></div>
+  <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>
   <div><p class="ask big">&ldquo;{esc(ask)}&rdquo;</p>
   <h4 class="mini">What you can give it</h4><div class="chips">{''.join(f'<span>{esc(i)}</span>' for i in ins)}</div>
   <h4 class="mini">Good to know</h4><ul class="notes">{''.join(f'<li>{esc(n)}</li>' for n in k['notes'])}</ul></div>
 </div></section>
 <section><div class="wrap">
-  <p class="label">03 // More {esc(p['name'].lower())}</p><h2>Other {esc(p['name'].lower())} skills</h2>
+  <p class="label">04 // More {esc(p['name'].lower())}</p><h2>Other {esc(p['name'].lower())} skills</h2>
   <div class="others">{others}</div>
 </div></section>
 """)

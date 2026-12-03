@@ -1,14 +1,14 @@
 """Per-skill page content: short tagline, what each skill calculates, and caveats.
 
 Every capability and caveat here must match the skill's SKILL.md and scripts.
-hook: catchy one-liner shown on cards and skill pages (no claims or numbers).
+explain: what the assistant explains, completing 'The assistant explains ...'.
 caps: (short name shown on the sport page and as a tile title, one line on the skill page)
 """
 
 SKILLS = {
     # ------------------------------------------------------------ running
     "running-session-review": dict(
-        hook='Your run, explained split by split.',
+        explain='what the splits and heart rate say about the run, and whether your pacing held.',
         tagline="Everything about one run.",
         caps=[("Splits", "Per km or mile, with moving and elapsed time."),
               ("Pacing score", "How even your pace was across the run."),
@@ -19,7 +19,7 @@ SKILLS = {
         notes=["Heart-rate drift only means something on a steady, even run.",
                "Zones need a measured max heart rate, not 220 minus age."]),
     "running-intervals": dict(
-        hook='Did you nail the session, or did it nail you?',
+        explain='whether you hit the session, where reps faded and how well you recovered.',
         tagline="Finds your reps and checks them against the plan.",
         caps=[("Rep finder", "Reps and recoveries found automatically from the file."),
               ("Rep table", "Time, pace and heart rate for every rep."),
@@ -29,7 +29,7 @@ SKILLS = {
         notes=["Give the planned workout as text (for example 6 x 800 m, 2 min rest) to get plan vs actual.",
                "Laps pressed on the watch are used when they alternate fast and slow; otherwise rep times are approximate, to about 10 seconds."]),
     "running-training-load": dict(
-        hook='Build up without blowing up.',
+        explain='whether your load is building steadily, jumping or dropping, and what changed.',
         tagline="Is your running building steadily, jumping or dropping?",
         caps=[("Weekly volume", "Distance, time, longest run and load per week."),
               ("7-day vs 4-week", "This week against your recent average."),
@@ -38,7 +38,7 @@ SKILLS = {
         notes=["The load metric is named in every answer: Strava relative effort, TRIMP from heart rate, or moving minutes.",
                "The 7-day vs 4-week ratio shows sudden changes. It does not predict injury."]),
     "running-threshold": dict(
-        hook='Find the pace you can really hold.',
+        explain='your threshold pace, how reliable the estimate is and what to do with it.',
         tagline="The pace you could hold for about 30 to 60 minutes.",
         caps=[("Critical speed", "From your best 3- and 12-minute efforts in a file."),
               ("Critical speed and D'", "From two or more race results, with how well they fit."),
@@ -47,7 +47,7 @@ SKILLS = {
         notes=["Best with all-out efforts or races between about 2 and 30 minutes.",
                "Every result is an estimate and names its method."]),
     "running-race-review": dict(
-        hook='Find the minutes you left on the course.',
+        explain='where the race was won or lost and what to try next time.',
         tagline="Where your race was won or lost.",
         caps=[("Result vs goal", "Finish time against the time you were aiming for."),
               ("Goal-pace gap", "Seconds ahead of or behind even goal pace at every split."),
@@ -56,7 +56,7 @@ SKILLS = {
         notes=["Check the elevation before blaming a slow split on fading.",
                "Time stopped is only available from files, not screenshots."]),
     "running-calculators": dict(
-        hook='Every what-if, answered with a formula.',
+        explain='each result, the formula behind it and its limits.',
         tagline="Quick what-if numbers, each with its formula named.",
         caps=[("Pace converter", "Pace, speed, and per 500 m for rowing and SkiErg."),
               ("Finish time", "Time for any distance at a given pace."),
@@ -70,7 +70,7 @@ SKILLS = {
                "Sweat rate is a measurement, not a drinking prescription."]),
     # ------------------------------------------------------------ cycling
     "ride-review": dict(
-        hook='Where every minute of your ride went.',
+        explain='where your time and effort went and what stands out.',
         tagline="The whole ride at a glance.",
         caps=[("Ride summary", "Distance, moving time, speed and elevation."),
               ("Terrain split", "Time and effort on climbs, flats and descents."),
@@ -80,7 +80,7 @@ SKILLS = {
         notes=["Climbs start at 2.5% by default; you can change it.",
                "Strava's estimated watts are not used for power analysis."]),
     "climb-analysis": dict(
-        hook='Know every hill by its numbers.',
+        explain='how you paced each climb and how the same climbs compare over time.',
         tagline="Every climb in a ride, and how you paced it.",
         caps=[("Climb finder", "Length, gain, average and max grade of each climb."),
               ("VAM", "Vertical metres per hour, to compare climbs."),
@@ -90,7 +90,7 @@ SKILLS = {
         notes=["W/kg needs your weight.",
                "Steeper climbs give higher VAM at the same effort."]),
     "power-profile": dict(
-        hook='Your watts, from sprint to hour.',
+        explain='your strengths across durations, your FTP estimate and how hard the ride was.',
         tagline="Your best power for every duration, and your FTP.",
         caps=[("Power curve", "Best power from 5 seconds to 60 minutes."),
               ("FTP estimate", "95% of your best 20 minutes."),
@@ -99,7 +99,7 @@ SKILLS = {
         notes=["The FTP estimate is fair only if the 20 minutes were hard and steady.",
                "IF and TSS need your current FTP."]),
     "cycling-training-load": dict(
-        hook="Know if you're building, tired or ready.",
+        explain='whether you are building, carrying fatigue or fresh, and how fast load is rising.',
         tagline="Fitness, fatigue and form over weeks.",
         caps=[("Weekly TSS", "Training stress per ride and per week."),
               ("Fitness (CTL)", "Your 42-day training load."),
@@ -109,7 +109,7 @@ SKILLS = {
         notes=["TSS needs power and FTP. Without them it uses Strava relative effort or minutes and says so.",
                "Fitness starts from zero, so it reads low until there are about six weeks of data."]),
     "indoor-workout-check": dict(
-        hook='See if you held every interval.',
+        explain='which steps you held, where you surged or faded.',
         tagline="Your planned workout laid over what you rode.",
         caps=[("Step check", "Target against actual power or heart rate for each step."),
               ("Time in range", "Share of each step inside the target band."),
@@ -118,7 +118,7 @@ SKILLS = {
         notes=["A low time in range with an on-target average means you were surging.",
                "Give the plan as text (for example 4 x 5 min at 280 W), as a step table, or as a screenshot from your trainer app."]),
     "cycling-calculators": dict(
-        hook='FTP, zones and TSS in seconds.',
+        explain='each result, the formula behind it and its limits.',
         tagline="Quick cycling numbers, each with its formula named.",
         caps=[("FTP from a test", "20-minute, 8-minute, 60-minute or ramp test."),
               ("Power zones", "Coggan's 7 zones, with W/kg."),
@@ -129,7 +129,7 @@ SKILLS = {
                "Zones are only as good as the FTP."]),
     # ------------------------------------------------------------ hyrox-format
     "hyrox-race-review": dict(
-        hook='Find out which station really cost you.',
+        explain='which stations cost you most and how your runs held up.',
         tagline="Every run, station and Roxzone, broken down.",
         caps=[("Time split", "Share of time running, at stations and in Roxzone."),
               ("Segment rates", "Run pace, SkiErg and row per 500 m, wall-ball rate."),
@@ -139,7 +139,7 @@ SKILLS = {
         notes=["If Roxzone is inside your run laps, runs read slower than pure running.",
                "Indoor GPS distance is shown but not used for pace."]),
     "hyrox-sim-progress": dict(
-        hook="See every second you've gained.",
+        explain="what improved, what didn't and what to work on next.",
         tagline="Your races and sims compared, oldest first.",
         caps=[("Side by side", "Every segment across races, with the change."),
               ("Biggest gains", "What improved most and what improved least."),
@@ -148,7 +148,7 @@ SKILLS = {
         notes=["Works with any number of races and sims.",
                "Different sim formats (shorter runs, other loads) make comparisons rough, and it says so."]),
     "hyrox-race-pacing-plan": dict(
-        hook='Your goal time, turned into a race plan.',
+        explain='the plan, how it was scaled from your races and how to use the checkpoints.',
         tagline="Your goal time turned into splits and checkpoints.",
         caps=[("Segment targets", "A target for every run, station and Roxzone."),
               ("Paces and rates", "Run pace, SkiErg and row pace, wall-ball rate."),
@@ -157,7 +157,7 @@ SKILLS = {
         notes=["Scaled from your own past races, not other people's averages.",
                "Built for the standard format: 8 runs and 8 stations, with Roxzone between them."]),
     "hyrox-station-session": dict(
-        hook='Spot the set where you started to slow.',
+        explain='where you slowed, how even the sets were and how dense the session was.',
         tagline="Station and strength-endurance sessions, set by set.",
         caps=[("Rates", "Per rep, per 10 m or per 500 m for every set."),
               ("Slowdown", "Last set against first, and the trend."),

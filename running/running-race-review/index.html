@@ -35,7 +35,6 @@
 <div class="art"><picture><source type="image/avif" srcset="../../assets/hero-600.avif 600w, ../../assets/hero-896.avif 896w" sizes="(max-width:820px) 100vw, 45vw"><source type="image/webp" srcset="../../assets/hero-600.webp 600w, ../../assets/hero-896.webp 896w" sizes="(max-width:820px) 100vw, 45vw"><img src="../../assets/hero-896.jpg" srcset="../../assets/hero-600.jpg 600w, ../../assets/hero-896.jpg 896w" sizes="(max-width:820px) 100vw, 45vw" width="896" height="1200" fetchpriority="high" decoding="async" alt="Motion-blurred runner in orange and black"></picture></div><div class="wrap">
   <div class="coord"><span><b>00 // <a href="../index.html">RUNNING</a></b> &nbsp;/ Race review</span><span class="hide-s">Athlete data. AI skills.</span></div>
   <h1>Race review</h1>
-  <p class="hook big">Find the minutes you left on the course.</p>
   <p class="lede">Shows where a race was won or lost: at each split, how far ahead or behind an even run at your goal pace you were, and how pace and heart rate changed by quarter.</p>
   <div class="install">
   <div class="head"><h3>Get race review</h3><div class="tabs" role="tablist"><button type="button" role="tab" id="t-runningracereview-app" aria-controls="p-runningracereview-app" aria-selected="true">Claude app</button><button type="button" role="tab" id="t-runningracereview-code" aria-controls="p-runningracereview-code" aria-selected="false">Claude Code</button><button type="button" role="tab" id="t-runningracereview-other" aria-controls="p-runningracereview-other" aria-selected="false">Other agents</button></div></div>
@@ -58,15 +57,19 @@
   <p class="label">01 // What it does</p><h2>4 tools in one skill</h2>
   <div class="tiles"><div class="tile"><span class="num">01</span><h3>Result vs goal</h3><p>Finish time against the time you were aiming for.</p></div><div class="tile"><span class="num">02</span><h3>Goal-pace gap</h3><p>Seconds ahead of or behind even goal pace at every split.</p></div><div class="tile"><span class="num">03</span><h3>Halves and quarters</h3><p>First vs second half, pace and heart rate by quarter.</p></div><div class="tile"><span class="num">04</span><h3>Fade and stops</h3><p>Fastest and slowest split, fade, time stopped.</p></div></div>
 </div></section>
+<section><div class="wrap">
+  <p class="label">02 // How it works</p><h2>How it works</h2>
+  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity, a screenshot or photo or numbers typed as text. Values read from images are confirmed with you first.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: result vs goal, goal-pace gap, halves and quarters and fade and stops. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains where the race was won or lost and what to try next time. Every number says where it came from.</p></div></div>
+</div></section>
 <section><div class="wrap two">
-  <div><p class="label">02 // Ask it</p><h2>Ask in plain words</h2></div>
+  <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>
   <div><p class="ask big">&ldquo;Here&#x27;s my half marathon. I wanted 1:45. Where did it go wrong?&rdquo;</p>
   <h4 class="mini">What you can give it</h4><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div>
   <h4 class="mini">Good to know</h4><ul class="notes"><li>Check the elevation before blaming a slow split on fading.</li><li>Time stopped is only available from files, not screenshots.</li></ul></div>
 </div></section>
 <section><div class="wrap">
-  <p class="label">03 // More running</p><h2>Other running skills</h2>
-  <div class="others"><a href="../running-session-review/index.html"><span>Session review</span><small>Your run, explained split by split.</small></a><a href="../running-intervals/index.html"><span>Intervals and plan vs actual</span><small>Did you nail the session, or did it nail you?</small></a><a href="../running-training-load/index.html"><span>Training load</span><small>Build up without blowing up.</small></a><a href="../running-threshold/index.html"><span>Threshold pace</span><small>Find the pace you can really hold.</small></a><a href="../running-calculators/index.html"><span>Calculators</span><small>Every what-if, answered with a formula.</small></a></div>
+  <p class="label">04 // More running</p><h2>Other running skills</h2>
+  <div class="others"><a href="../running-session-review/index.html"><span>Session review</span><small>Everything about one run.</small></a><a href="../running-intervals/index.html"><span>Intervals and plan vs actual</span><small>Finds your reps and checks them against the plan.</small></a><a href="../running-training-load/index.html"><span>Training load</span><small>Is your running building steadily, jumping or dropping?</small></a><a href="../running-threshold/index.html"><span>Threshold pace</span><small>The pace you could hold for about 30 to 60 minutes.</small></a><a href="../running-calculators/index.html"><span>Calculators</span><small>Quick what-if numbers, each with its formula named.</small></a></div>
 </div></section>
 </main>
 <footer><div class="wrap">

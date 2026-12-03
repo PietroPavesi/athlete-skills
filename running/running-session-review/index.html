@@ -35,7 +35,6 @@
 <div class="art"><picture><source type="image/avif" srcset="../../assets/hero-600.avif 600w, ../../assets/hero-896.avif 896w" sizes="(max-width:820px) 100vw, 45vw"><source type="image/webp" srcset="../../assets/hero-600.webp 600w, ../../assets/hero-896.webp 896w" sizes="(max-width:820px) 100vw, 45vw"><img src="../../assets/hero-896.jpg" srcset="../../assets/hero-600.jpg 600w, ../../assets/hero-896.jpg 896w" sizes="(max-width:820px) 100vw, 45vw" width="896" height="1200" fetchpriority="high" decoding="async" alt="Motion-blurred runner in orange and black"></picture></div><div class="wrap">
   <div class="coord"><span><b>00 // <a href="../index.html">RUNNING</a></b> &nbsp;/ Session review</span><span class="hide-s">Athlete data. AI skills.</span></div>
   <h1>Session review</h1>
-  <p class="hook big">Your run, explained split by split.</p>
   <p class="lede">Everything about one run: how the splits went, how even your pacing was, how hilly it was in effort terms, and whether your heart rate drifted on a steady run.</p>
   <div class="install">
   <div class="head"><h3>Get session review</h3><div class="tabs" role="tablist"><button type="button" role="tab" id="t-runningsessionreview-app" aria-controls="p-runningsessionreview-app" aria-selected="true">Claude app</button><button type="button" role="tab" id="t-runningsessionreview-code" aria-controls="p-runningsessionreview-code" aria-selected="false">Claude Code</button><button type="button" role="tab" id="t-runningsessionreview-other" aria-controls="p-runningsessionreview-other" aria-selected="false">Other agents</button></div></div>
@@ -58,15 +57,19 @@
   <p class="label">01 // What it does</p><h2>6 tools in one skill</h2>
   <div class="tiles"><div class="tile"><span class="num">01</span><h3>Splits</h3><p>Per km or mile, with moving and elapsed time.</p></div><div class="tile"><span class="num">02</span><h3>Pacing score</h3><p>How even your pace was across the run.</p></div><div class="tile"><span class="num">03</span><h3>Grade-adjusted pace</h3><p>What your pace on hills was worth on the flat.</p></div><div class="tile"><span class="num">04</span><h3>Heart-rate drift</h3><p>Aerobic decoupling on steady runs.</p></div><div class="tile"><span class="num">05</span><h3>Best efforts</h3><p>Fastest stretches inside the run.</p></div><div class="tile"><span class="num">06</span><h3>Cadence and zones</h3><p>Cadence, and heart-rate zones if you give your max HR.</p></div></div>
 </div></section>
+<section><div class="wrap">
+  <p class="label">02 // How it works</p><h2>How it works</h2>
+  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity, a screenshot or photo or numbers typed as text. Values read from images are confirmed with you first.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: splits, pacing score, grade-adjusted pace, heart-rate drift, best efforts and cadence and zones. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains what the splits and heart rate say about the run, and whether your pacing held. Every number says where it came from.</p></div></div>
+</div></section>
 <section><div class="wrap two">
-  <div><p class="label">02 // Ask it</p><h2>Ask in plain words</h2></div>
+  <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>
   <div><p class="ask big">&ldquo;Here&#x27;s this morning&#x27;s run. How did it go?&rdquo;</p>
   <h4 class="mini">What you can give it</h4><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div>
   <h4 class="mini">Good to know</h4><ul class="notes"><li>Heart-rate drift only means something on a steady, even run.</li><li>Zones need a measured max heart rate, not 220 minus age.</li></ul></div>
 </div></section>
 <section><div class="wrap">
-  <p class="label">03 // More running</p><h2>Other running skills</h2>
-  <div class="others"><a href="../running-intervals/index.html"><span>Intervals and plan vs actual</span><small>Did you nail the session, or did it nail you?</small></a><a href="../running-training-load/index.html"><span>Training load</span><small>Build up without blowing up.</small></a><a href="../running-threshold/index.html"><span>Threshold pace</span><small>Find the pace you can really hold.</small></a><a href="../running-race-review/index.html"><span>Race review</span><small>Find the minutes you left on the course.</small></a><a href="../running-calculators/index.html"><span>Calculators</span><small>Every what-if, answered with a formula.</small></a></div>
+  <p class="label">04 // More running</p><h2>Other running skills</h2>
+  <div class="others"><a href="../running-intervals/index.html"><span>Intervals and plan vs actual</span><small>Finds your reps and checks them against the plan.</small></a><a href="../running-training-load/index.html"><span>Training load</span><small>Is your running building steadily, jumping or dropping?</small></a><a href="../running-threshold/index.html"><span>Threshold pace</span><small>The pace you could hold for about 30 to 60 minutes.</small></a><a href="../running-race-review/index.html"><span>Race review</span><small>Where your race was won or lost.</small></a><a href="../running-calculators/index.html"><span>Calculators</span><small>Quick what-if numbers, each with its formula named.</small></a></div>
 </div></section>
 </main>
 <footer><div class="wrap">
