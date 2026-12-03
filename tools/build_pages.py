@@ -64,12 +64,18 @@ def head(title, desc, pre, path=""):
 
 
 def header(pre, current=None):
-    links = "".join(
+    sports = "".join(
         f'<a href="{pre}{p["slug"]}/index.html"{" aria-current=page" if p["slug"] == current else ""}>{esc(p["name"])}</a>'
         for p in SPORTS)
+    on_sport = current in [p["slug"] for p in SPORTS]
     return f"""<header><div class="wrap">
   <a class="brand" href="{pre}index.html" aria-label="Athlete Skills home">{logo_mark("mark")}<span>Athlete Skills</span></a>
-  <div class="right"><nav>{links}<a class="hide-m" href="{pre}guides/index.html"{" aria-current=page" if current == "guides" else ""}>Guides</a><a class="hide-m" href="{pre}about/index.html"{" aria-current=page" if current == "about" else ""}>About</a></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
+  <div class="right"><nav>
+    <details class="menu"><summary{" class=on" if on_sport else ""}>Sports</summary><div class="drop">{sports}<a href="{pre}index.html#sports">All sports</a><a class="show-m" href="{pre}index.html#how">How it works</a><a class="show-m" href="{pre}about/index.html">About</a><a class="show-m" href="{REPO}">GitHub</a></div></details>
+    <a class="hide-m" href="{pre}index.html#how">How it works</a>
+    <a class="hide-m" href="{pre}about/index.html"{" aria-current=page" if current == "about" else ""}>About</a>
+    <a class="nbtn hide-s" href="{REPO}">GitHub</a>
+    <a class="nbtn solid" href="{REPO}/releases/latest">Download</a></nav><button type="button" class="mode" id="mode" aria-label="Switch light or dark mode"><i></i><span>Dark</span></button></div>
 </div></header>
 <main>
 """
@@ -102,6 +108,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   b.addEventListener('click',()=>{{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{{localStorage.setItem('theme',n);}}catch(e){{}}label();}});
   mq.addEventListener('change',label);label();
 }})();
+document.addEventListener('click',e=>{{document.querySelectorAll('details.menu[open]').forEach(d=>{{if(!d.contains(e.target))d.removeAttribute('open');}});}});
 document.querySelectorAll('.tabs').forEach(tl=>{{
   const tabs=[...tl.querySelectorAll('button')];
   tabs.forEach(t=>t.addEventListener('click',()=>{{
@@ -212,20 +219,17 @@ def skill_page(p, idx):
 </div></section>
 <section><div class="wrap">
   <p class="label">01 // What it does</p><h2>{len(k['caps'])} tools in one skill</h2>
+  <p class="how-p">{esc(k['how'])}</p>
   <div class="tiles">{tiles}</div>
 </div></section>
-<section><div class="wrap">
-  <p class="label">02 // How it works</p><h2>How it works</h2>
-  <p class="how-p">{esc(k['how'])}</p>
-</div></section>
 <section><div class="wrap two">
-  <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>
+  <div><p class="label">02 // Ask it</p><h2>Ask in plain words</h2></div>
   <div><p class="ask big">&ldquo;{esc(ask)}&rdquo;</p>
   <h4 class="mini">What you can give it</h4><div class="chips">{''.join(f'<span>{esc(i)}</span>' for i in ins)}</div>
   <h4 class="mini">Good to know</h4><ul class="notes">{''.join(f'<li>{esc(n)}</li>' for n in k['notes'])}</ul></div>
 </div></section>
 <section><div class="wrap">
-  <p class="label">04 // More {esc(p['name'].lower())}</p><h2>Other {esc(p['name'].lower())} skills</h2>
+  <p class="label">03 // More {esc(p['name'].lower())}</p><h2>Other {esc(p['name'].lower())} skills</h2>
   <div class="others">{others}</div>
 </div></section>
 """)
@@ -321,10 +325,10 @@ def home():
 <section id="how"><div class="wrap">
   <p class="label">03 // How it works</p><h2>How it works</h2>
   <div class="grid4 steps">
-    <div><h3>Install</h3><p>Two commands in Claude Code, a plugin marketplace in the Claude app, or <code>npx skills add</code> for other agents.</p></div>
-    <div><h3>Share</h3><p>A file, your Strava, a screenshot or plain text. Values read from images are shown to you to confirm first.</p></div>
-    <div><h3>Compute</h3><p>Parsing and every metric run as Python in the assistant's sandbox. Nothing is sent anywhere else.</p></div>
-    <div><h3>Ask</h3><p>&ldquo;Did I start too fast?&rdquo; &ldquo;Which station cost me most?&rdquo; You get the answer and where each number came from.</p></div>
+    <div><h3>Install</h3><p>Pick a sport and install all its skills at once. In the Claude app, upload the zips under Settings, Capabilities, Skills. In Claude Code, run two commands. Other agents use <code>npx skills add</code>. Each sport page shows the exact steps.</p></div>
+    <div><h3>Share</h3><p>A watch file, your Strava, a screenshot or plain text. Add context too: what you're training for, your goal race, how the session felt, your threshold pace or FTP. Values read from images are confirmed with you first.</p></div>
+    <div><h3>Call</h3><p>Ask in plain words, like &ldquo;Review my last run&rdquo;. Your assistant picks the right skill, or name it yourself: &ldquo;Use the race review skill&rdquo;. The skill runs its own tools on your data and returns the numbers.</p></div>
+    <div><h3>Ask</h3><p>&ldquo;Did I start too fast?&rdquo; &ldquo;Which station cost me most?&rdquo; You get a plain answer, where each number came from, and you can keep asking follow-up questions.</p></div>
   </div>
 </div></section>
 <section><div class="wrap two">

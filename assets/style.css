@@ -339,3 +339,22 @@ h4.mini{margin:24px 0 10px;font:500 11px/1.4 "JetBrains Mono",monospace;letter-s
 @media (max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
 .how{grid-template-columns:repeat(2,minmax(0,1fr))}.how .step{flex-direction:row;gap:16px;align-items:flex-start}.how .step .num{padding-top:4px}@media (max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
 .how-p{margin-top:24px;max-width:38em;font-size:clamp(19px,2.1vw,24px);line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+/* ---- header v3 ---- */
+header nav{align-items:center;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.menu summary.on,.menu summary:hover{color:var(--ink)}
+.menu .drop{position:absolute;top:calc(100% + 14px);left:-14px;min-width:180px;display:flex;flex-direction:column;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.12);z-index:60}
+.menu .drop a{padding:8px 10px;border-radius:5px;color:var(--soft)}
+.menu .drop a:hover,.menu .drop a[aria-current]{background:var(--bg);color:var(--ink)}
+.nbtn{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.nbtn:hover{border-color:var(--ink)}
+.nbtn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.nbtn.solid:hover{filter:brightness(1.08)}
+@media (max-width:520px){header nav{gap:12px}.nbtn{height:30px;padding:0 11px}.menu .drop{left:auto;right:-60px}}
+.how-p{margin:16px 0 0}
+section{scroll-margin-top:72px}
+.menu .drop .show-m{display:none}
+@media (max-width:820px){.menu .drop .show-m{display:block;border-top:1px solid var(--line);border-radius:0}.menu .drop .show-m~.show-m{border-top:0}}
