@@ -192,10 +192,6 @@ def install_skill(sport, code, title):
 </div>"""
 
 
-def how_steps(method):
-    return "".join(f'<div class="step"><span class="num">{i + 1:02d}</span><p>{esc(x)}</p></div>' for i, x in enumerate(method))
-
-
 def skill_page(p, idx):
     sp = p["slug"]
     skills = DETAILS[sp]
@@ -220,8 +216,7 @@ def skill_page(p, idx):
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
-  <div class="how">{how_steps(k['method'])}</div>
+  <p class="how-p">{esc(k['how'])}</p>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>
