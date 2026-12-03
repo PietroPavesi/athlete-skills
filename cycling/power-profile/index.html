@@ -59,7 +59,8 @@
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity or a screenshot or photo. Values read from images are confirmed with you first.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: power curve, FTP estimate, NP, IF and TSS and power zones. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains your strengths across durations, your FTP estimate and how hard the ride was. Every number says where it came from.</p></div></div>
+  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
+  <div class="how"><div class="step"><span class="num">01</span><p>The power curve is your best rolling average for each duration from 5 seconds to 60 minutes.</p></div><div class="step"><span class="num">02</span><p>FTP estimate = 95% of your best 20 minutes (Coggan).</p></div><div class="step"><span class="num">03</span><p>Normalized Power: 30-second rolling average, raised to the 4th power, averaged, then the 4th root. IF = NP / FTP; TSS = hours x IF^2 x 100.</p></div><div class="step"><span class="num">04</span><p>Zones are Coggan&#x27;s 7 power zones as % of FTP.</p></div></div>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>

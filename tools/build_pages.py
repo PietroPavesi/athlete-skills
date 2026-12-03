@@ -192,19 +192,8 @@ def install_skill(sport, code, title):
 </div>"""
 
 
-SHARE = {"Files": "a watch or app file", "Strava": "your Strava activity", "Screenshots and photos": "a screenshot or photo",
-         "Text": "numbers typed as text"}
-
-
-def how_steps(ins, caps, explain):
-    share = [SHARE[i] for i in ins] if ins != ["Text"] else ["the numbers you want to try, typed or pasted as text"]
-    share_txt = (", ".join(share[:-1]) + " or " + share[-1]) if len(share) > 1 else share[0]
-    names = [n[0].lower() + n[1:] if not n[:2].isupper() else n for n, _ in caps]
-    comp = ", ".join(names[:-1]) + " and " + names[-1]
-    steps = [("Share", share_txt[0].upper() + share_txt[1:] + ". Values read from images are confirmed with you first." if "Screenshots and photos" in ins else share_txt[0].upper() + share_txt[1:] + "."),
-             ("Compute", f"Python scripts compute every number: {comp}. Same input, same result, every time."),
-             ("Explain", f"Your assistant explains {explain} Every number says where it came from.")]
-    return "".join(f'<div class="step"><span class="num">{i + 1:02d} &middot; {t}</span><p>{esc(x)}</p></div>' for i, (t, x) in enumerate(steps))
+def how_steps(method):
+    return "".join(f'<div class="step"><span class="num">{i + 1:02d}</span><p>{esc(x)}</p></div>' for i, x in enumerate(method))
 
 
 def skill_page(p, idx):
@@ -231,7 +220,8 @@ def skill_page(p, idx):
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <div class="how">{how_steps(ins, k['caps'], k['explain'])}</div>
+  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
+  <div class="how">{how_steps(k['method'])}</div>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>

@@ -59,7 +59,8 @@
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity, a screenshot or photo or numbers typed as text. Values read from images are confirmed with you first.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: result vs goal, goal-pace gap, halves and quarters and fade and stops. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains where the race was won or lost and what to try next time. Every number says where it came from.</p></div></div>
+  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
+  <div class="how"><div class="step"><span class="num">01</span><p>Without a race distance, the measured distance snaps to 5k, 10k, half or marathon when within 3%. Splits are scaled to the race distance, since GPS usually reads long.</p></div><div class="step"><span class="num">02</span><p>At each split it compares your elapsed time with a perfectly even run at goal pace.</p></div><div class="step"><span class="num">03</span><p>Halves and quarters are cut by distance; time stopped is elapsed minus moving time.</p></div></div>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>

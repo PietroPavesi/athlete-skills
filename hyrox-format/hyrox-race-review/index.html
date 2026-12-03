@@ -59,7 +59,8 @@
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity, a screenshot or photo or numbers typed as text. Values read from images are confirmed with you first.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: time split, segment rates, run fade, station cost and target gaps. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains which stations cost you most and how your runs held up. Every number says where it came from.</p></div></div>
+  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
+  <div class="how"><div class="step"><span class="num">01</span><p>Watch laps are mapped to the format by lap count: 16, 24, 31 or 32 laps are recognised; otherwise you label them together.</p></div><div class="step"><span class="num">02</span><p>Roxzone is its own lap when recorded, or total minus the parts on a results table.</p></div><div class="step"><span class="num">03</span><p>Run fade is a straight-line fit through your 8 run times.</p></div><div class="step"><span class="num">04</span><p>Station cost: each run after a station is compared with what your own fade line predicts for that run.</p></div></div>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>

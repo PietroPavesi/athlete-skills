@@ -59,7 +59,8 @@
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity or numbers typed as text.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: critical speed, critical speed and D&#x27;, VDOT and honest gaps. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains your threshold pace, how reliable the estimate is and what to do with it. Every number says where it came from.</p></div></div>
+  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
+  <div class="how"><div class="step"><span class="num">01</span><p>From files: the best 3-minute and 12-minute efforts are fitted to the distance-time model, distance = CS x time + D&#x27;.</p></div><div class="step"><span class="num">02</span><p>It only reports a value when the 3-minute effort is clearly faster than the 12-minute one.</p></div><div class="step"><span class="num">03</span><p>From races: the same model is fitted to two or more results, showing how well each one fits.</p></div><div class="step"><span class="num">04</span><p>VDOT uses the Daniels and Gilbert (1979) equations; its 60-minute race pace is shown as a threshold reference.</p></div></div>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>

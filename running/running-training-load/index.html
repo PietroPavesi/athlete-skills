@@ -59,7 +59,8 @@
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity, a screenshot or photo or numbers typed as text. Values read from images are confirmed with you first.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: weekly volume, 7-day vs 4-week, monotony and trends. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains whether your load is building steadily, jumping or dropping, and what changed. Every number says where it came from.</p></div></div>
+  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
+  <div class="how"><div class="step"><span class="num">01</span><p>Load per run is, in order of preference: Strava relative effort, a load column you give, Edwards TRIMP from heart rate, or moving minutes.</p></div><div class="step"><span class="num">02</span><p>7-day vs 4-week compares the last 7 days with the average week of the last 28 days. It needs 4 weeks of history.</p></div><div class="step"><span class="num">03</span><p>Monotony is Foster&#x27;s: the average daily load of the last 7 days divided by its standard deviation.</p></div></div>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>

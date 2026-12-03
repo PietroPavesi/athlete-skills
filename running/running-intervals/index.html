@@ -59,7 +59,8 @@
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // How it works</p><h2>How it works</h2>
-  <div class="how"><div class="step"><span class="num">01 &middot; Share</span><p>A watch or app file, your Strava activity, a screenshot or photo or numbers typed as text. Values read from images are confirmed with you first.</p></div><div class="step"><span class="num">02 &middot; Compute</span><p>Python scripts compute every number: rep finder, rep table, consistency and fade, recovery heart rate and plan vs actual. Same input, same result, every time.</p></div><div class="step"><span class="num">03 &middot; Explain</span><p>Your assistant explains whether you hit the session, where reps faded and how well you recovered. Every number says where it came from.</p></div></div>
+  <p class="lede">What the scripts do with your data, step by step. Formulas are named where they are used.</p>
+  <div class="how"><div class="step"><span class="num">01</span><p>If you pressed laps and they alternate clearly fast and slow (at least 20% apart), those laps are the reps.</p></div><div class="step"><span class="num">02</span><p>Otherwise speed is smoothed over 7 seconds and split into fast and slow with Otsu&#x27;s method; fast blocks of 30 seconds or more are reps.</p></div><div class="step"><span class="num">03</span><p>Recovery heart rate is the drop from the end of a rep to the end of the next recovery.</p></div><div class="step"><span class="num">04</span><p>Plan vs actual lays your plan over the run and snaps each step boundary to the nearest sharp change in speed. Single targets allow +/-3%.</p></div></div>
 </div></section>
 <section><div class="wrap two">
   <div><p class="label">03 // Ask it</p><h2>Ask in plain words</h2></div>
