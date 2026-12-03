@@ -57,56 +57,44 @@
 </div></section>
 <section id="skills"><div class="wrap">
   <p class="label">01 // Skills</p><h2>The skills</h2>
-  <p class="lede">Open a skill for an example question, what it gives you and a direct download.</p>
-  <div class="list">
-<details id="running-session-review">
-  <summary><div class="t"><h3>Session review</h3><code>running-session-review</code></div><p class="d">Everything about one run: how the splits went, how even your pacing was, how hilly it was in effort terms, and whether your heart rate drifted on a steady run.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;Here&#x27;s this morning&#x27;s run. How did it go?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Splits per km or mile, moving vs elapsed time</li><li>Pacing score and grade-adjusted pace on hills</li><li>Heart-rate drift (aerobic decoupling) on steady runs</li><li>Best efforts inside the run, cadence, zones if you give your max HR</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-session-review.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-session-review/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-session-review</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="running-intervals">
-  <summary><div class="t"><h3>Intervals and plan vs actual</h3><code>running-intervals</code></div><p class="d">Finds your reps and recoveries automatically, then shows how consistent they were. Tell it the workout you planned and it checks every step against its target.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;Plan was 6x(800m @3:45/km, 90s jog). Did I hit it?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Each rep&#x27;s time, pace and heart rate</li><li>Consistency and fade from first to last rep</li><li>Heart-rate recovery between reps</li><li>Each planned step marked on target, faster or slower</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-intervals.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-intervals/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-intervals</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="running-training-load">
-  <summary><div class="t"><h3>Training load</h3><code>running-training-load</code></div><p class="d">Looks across weeks of running to show whether your volume and load are building steadily, jumping, or dropping.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;Using my last 8 weeks on Strava, is my load building too fast?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Weekly distance, time, longest run and load</li><li>Last 7 days vs your 4-week average</li><li>Monotony (how similar your days are)</li><li>Pace and efficiency trends over time</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-training-load.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-training-load/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-training-load</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="running-threshold">
-  <summary><div class="t"><h3>Threshold pace</h3><code>running-threshold</code></div><p class="d">Estimates the pace you could hold for roughly 30 to 60 minutes, from hard efforts in your files or from two or more recent race results.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;I ran 5k in 20:10 and 10k in 42:30. What&#x27;s my threshold pace?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Critical speed from your best 3- and 12-minute efforts</li><li>Critical speed and D&#x27; from race results, with how well each fits</li><li>VDOT and a 60-minute race pace for reference</li><li>Says so when the data has no hard efforts</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-threshold.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-threshold/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-threshold</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="running-race-review">
-  <summary><div class="t"><h3>Race review</h3><code>running-race-review</code></div><p class="d">Shows where a race was won or lost: at each split, how far ahead or behind an even run at your goal pace you were, and how pace and heart rate changed by quarter.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;Here&#x27;s my half marathon. I wanted 1:45. Where did it go wrong?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Finish time vs goal</li><li>Time ahead or behind goal pace at every split</li><li>First vs second half, pace and heart rate by quarter</li><li>Fade, fastest and slowest split, time stopped</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-race-review.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-race-review/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-race-review</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="running-calculators">
-  <summary><div class="t"><h3>Calculators</h3><code>running-calculators</code></div><p class="d">Quick what-if numbers with published formulas, each named in the answer.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;If I can run 10k in 42:30, what could I run for a half?&rdquo;</p><div class="chips"><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Pace and speed conversion, finish times</li><li>Race prediction (Riegel), critical speed, VDOT</li><li>Heart-rate zones (max or heart-rate reserve)</li><li>Pace-based training stress, sweat rate</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-calculators.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/running/running-calculators/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill running-calculators</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
+  <p class="lede">Pick a skill to see every tool inside it, an example question and a direct download.</p>
+  <div class="sgrid">
+<a class="scard" href="running-session-review/index.html">
+  <span class="num">01</span>
+  <h3>Session review</h3><p>Everything about one run.</p>
+  <ul class="caps"><li>Splits</li><li>Pacing score</li><li>Grade-adjusted pace</li><li>Heart-rate drift</li><li>Best efforts</li><li>Cadence and zones</li></ul>
+  <span class="go">6 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="running-intervals/index.html">
+  <span class="num">02</span>
+  <h3>Intervals and plan vs actual</h3><p>Finds your reps and checks them against the plan.</p>
+  <ul class="caps"><li>Rep finder</li><li>Rep table</li><li>Consistency and fade</li><li>Recovery heart rate</li><li>Plan vs actual</li></ul>
+  <span class="go">5 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="running-training-load/index.html">
+  <span class="num">03</span>
+  <h3>Training load</h3><p>Is your running building steadily, jumping or dropping?</p>
+  <ul class="caps"><li>Weekly volume</li><li>7-day vs 4-week</li><li>Monotony</li><li>Trends</li></ul>
+  <span class="go">4 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="running-threshold/index.html">
+  <span class="num">04</span>
+  <h3>Threshold pace</h3><p>The pace you could hold for about 30 to 60 minutes.</p>
+  <ul class="caps"><li>Critical speed</li><li>Critical speed and D&#x27;</li><li>VDOT</li><li>Honest gaps</li></ul>
+  <span class="go">4 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="running-race-review/index.html">
+  <span class="num">05</span>
+  <h3>Race review</h3><p>Where your race was won or lost.</p>
+  <ul class="caps"><li>Result vs goal</li><li>Goal-pace gap</li><li>Halves and quarters</li><li>Fade and stops</li></ul>
+  <span class="go">4 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="running-calculators/index.html">
+  <span class="num">06</span>
+  <h3>Calculators</h3><p>Quick what-if numbers, each with its formula named.</p>
+  <ul class="caps"><li>Pace converter</li><li>Finish time</li><li>Race predictor</li><li>Critical speed and D&#x27;</li><li>VDOT</li><li>Heart-rate zones</li><li>Running stress (rTSS)</li><li>Sweat rate</li></ul>
+  <span class="go">8 tools &middot; Open &rarr;</span>
+</a>
 </div>
 </div></section>
 <section><div class="wrap">

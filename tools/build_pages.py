@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_data import CYC, COMMON_FAQ, DETAILS, GH, HYX, INPUTS, REL, RUN  # noqa: E402
 from site_pages import PAGES  # noqa: E402
+from site_skills import SKILLS  # noqa: E402
 import logo_paths as LOGO  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -147,24 +148,84 @@ def install_card(sport, name, skills):
 </div>"""
 
 
-def skill_rows(sport, skills):
-    out = ['<div class="list">']
-    for code, title, what, ask, gets, ins in skills:
-        out.append(f"""<details id="{code}">
-  <summary><div class="t"><h3>{esc(title)}</h3><code>{esc(code)}</code></div><p class="d">{esc(what)}</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;{esc(ask)}&rdquo;</p><div class="chips">{''.join(f'<span>{esc(i)}</span>' for i in ins)}</div></div>
-    <div><h4>What you get</h4><ul>{''.join(f'<li>{esc(g)}</li>' for g in gets)}</ul></div>
-    <div class="actions"><a class="btn solid" href="{REL}/{code}.zip">Download zip</a><a class="btn" href="{REPO}/blob/main/skills/{sport}/{code}/SKILL.md">SKILL.md</a>{cmd(f"npx skills add PietroPavesi/athlete-skills --skill {code}")}</div>
-  </div>
-</details>""")
+HERO = {"running": ("hero", "Motion-blurred runner in orange and black"),
+        "cycling": ("hero-cycling", "Motion-blurred cyclist riding a road bike, in orange and black"),
+        "hyrox-format": ("hero-hyrox", "Motion-blurred athlete pushing a weighted sled, in orange and black")}
+
+
+def skill_grid(sport, skills, pre=""):
+    out = ['<div class="sgrid">']
+    for i, (code, title, what, ask, gets, ins) in enumerate(skills):
+        k = SKILLS[code]
+        chips = "".join(f"<li>{esc(n)}</li>" for n, _ in k["caps"])
+        out.append(f"""<a class="scard" href="{pre}{code}/index.html">
+  <span class="num">{i + 1:02d}</span>
+  <h3>{esc(title)}</h3><p>{esc(k['tagline'])}</p>
+  <ul class="caps">{chips}</ul>
+  <span class="go">{len(k['caps'])} tools &middot; Open &rarr;</span>
+</a>""")
     out.append("</div>")
     return "\n".join(out)
 
 
-HERO = {"running": ("hero", "Motion-blurred runner in orange and black"),
-        "cycling": ("hero-cycling", "Motion-blurred cyclist riding a road bike, in orange and black"),
-        "hyrox-format": ("hero-hyrox", "Motion-blurred athlete pushing a weighted sled, in orange and black")}
+def install_skill(sport, code, title):
+    sid = code.replace("-", "")
+    tabs = [("app", "Claude app"), ("code", "Claude Code"), ("other", "Other agents")]
+    btns = "".join(f'<button type="button" role="tab" id="t-{sid}-{k}" aria-controls="p-{sid}-{k}" '
+                   f'aria-selected="{"true" if i == 0 else "false"}">{v}</button>' for i, (k, v) in enumerate(tabs))
+    return f"""<div class="install">
+  <div class="head"><h3>Get {esc(title.lower())}</h3><div class="tabs" role="tablist">{btns}</div></div>
+  <div class="pane" id="p-{sid}-app" role="tabpanel">
+    <div class="actions"><a class="btn solid" href="{REL}/{code}.zip">Download {esc(code)}.zip</a><a class="btn" href="{REPO}/blob/main/skills/{sport}/{code}/SKILL.md">Read SKILL.md</a></div>
+    <p class="note">Upload the zip in claude.ai or the Claude app under Settings, Capabilities, Skills. Code execution must be on.</p>
+  </div>
+  <div class="pane" id="p-{sid}-code" role="tabpanel" hidden>
+    {cmd("/plugin marketplace add PietroPavesi/athlete-skills")}
+    {cmd(f"/plugin install {sport}@athlete-skills")}
+    <p class="note">Installs this skill together with the other {esc(sport)} skills. From a terminal, start each with <code>claude plugin</code> instead of the slash.</p>
+  </div>
+  <div class="pane" id="p-{sid}-other" role="tabpanel" hidden>
+    {cmd(f"npx skills add PietroPavesi/athlete-skills --skill {code}")}
+    <p class="note">For agents that read Agent Skills, through the open-source <a class="u" href="https://github.com/vercel-labs/skills">skills CLI</a> (Node.js 22 or later).</p>
+  </div>
+</div>"""
+
+
+def skill_page(p, idx):
+    sp = p["slug"]
+    skills = DETAILS[sp]
+    code, title, what, ask, gets, ins = skills[idx]
+    k = SKILLS[code]
+    tiles = "".join(f'<div class="tile"><span class="num">{i + 1:02d}</span><h3>{esc(n)}</h3><p>{esc(t)}</p></div>'
+                    for i, (n, t) in enumerate(k["caps"]))
+    others = "".join(f'<a href="../{c}/index.html"><span>{esc(t)}</span><small>{esc(SKILLS[c]["tagline"])}</small></a>'
+                     for c, t, *_ in skills if c != code)
+    o = [head(f"{title}: {p['name']} | Athlete Skills", f"{p['name']} {title.lower()}: {what}", "../../", f"{sp}/{code}/"),
+         header("../../", sp)]
+    o.append(f"""<section class="first hero"><div class="grid-bg"></div>
+{hero_art("../../", sp)}<div class="wrap">
+  <div class="coord"><span><b>00 // <a href="../index.html">{esc(p['name'].upper())}</a></b> &nbsp;/ {esc(title)}</span><span class="hide-s">Athlete data. AI skills.</span></div>
+  <h1>{esc(title)}</h1>
+  <p class="lede">{esc(what)}</p>
+  {install_skill(sp, code, title)}
+</div></section>
+<section><div class="wrap">
+  <p class="label">01 // What it does</p><h2>{len(k['caps'])} tools in one skill</h2>
+  <div class="tiles">{tiles}</div>
+</div></section>
+<section><div class="wrap two">
+  <div><p class="label">02 // Ask it</p><h2>Ask in plain words</h2></div>
+  <div><p class="ask big">&ldquo;{esc(ask)}&rdquo;</p>
+  <h4 class="mini">What you can give it</h4><div class="chips">{''.join(f'<span>{esc(i)}</span>' for i in ins)}</div>
+  <h4 class="mini">Good to know</h4><ul class="notes">{''.join(f'<li>{esc(n)}</li>' for n in k['notes'])}</ul></div>
+</div></section>
+<section><div class="wrap">
+  <p class="label">03 // More {esc(p['name'].lower())}</p><h2>Other {esc(p['name'].lower())} skills</h2>
+  <div class="others">{others}</div>
+</div></section>
+""")
+    o.append(footer("../../"))
+    return "".join(o)
 
 
 def hero_art(pre, sport="running"):
@@ -190,8 +251,8 @@ def sport_page(p):
 </div></section>
 <section id="skills"><div class="wrap">
   <p class="label">01 // Skills</p><h2>The skills</h2>
-  <p class="lede">Open a skill for an example question, what it gives you and a direct download.</p>
-  {skill_rows(sp, skills)}
+  <p class="lede">Pick a skill to see every tool inside it, an example question and a direct download.</p>
+  {skill_grid(sp, skills)}
 </div></section>
 <section><div class="wrap">
   <p class="label">02 // Example</p><h2>What you get back</h2>
@@ -285,3 +346,8 @@ if __name__ == "__main__":
         with open(os.path.join(ROOT, p["slug"], "index.html"), "w") as f:
             f.write(sport_page(p))
         print("wrote", p["slug"] + "/index.html")
+        for i, sk in enumerate(DETAILS[p["slug"]]):
+            d = os.path.join(ROOT, p["slug"], sk[0])
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "index.html"), "w") as f:
+                f.write(skill_page(p, i))

@@ -57,56 +57,44 @@
 </div></section>
 <section id="skills"><div class="wrap">
   <p class="label">01 // Skills</p><h2>The skills</h2>
-  <p class="lede">Open a skill for an example question, what it gives you and a direct download.</p>
-  <div class="list">
-<details id="ride-review">
-  <summary><div class="t"><h3>Ride review</h3><code>ride-review</code></div><p class="d">The whole ride at a glance: where the time went on climbs, flats and descents, how much you pedalled vs coasted, and your cadence.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;Here&#x27;s my Sunday ride. How did it go?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Distance, moving time, speed, elevation</li><li>Time and effort on climbs, flats and descents</li><li>Coasting vs pedalling, cadence</li><li>Variability of your power, with a power meter</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/ride-review.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/cycling/ride-review/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill ride-review</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="climb-analysis">
-  <summary><div class="t"><h3>Climb analysis</h3><code>climb-analysis</code></div><p class="d">Finds every climb in a ride and shows how you paced it. Give it several rides on the same roads and it compares the same climbs over time.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;Did I start the long climb too hard?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span></div></div>
-    <div><h4>What you get</h4><ul><li>Each climb&#x27;s length, gain, average and max grade</li><li>Time, VAM, power and W/kg</li><li>First-half vs second-half power</li><li>The same climbs compared across rides</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/climb-analysis.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/cycling/climb-analysis/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill climb-analysis</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="power-profile">
-  <summary><div class="t"><h3>Power profile</h3><code>power-profile</code></div><p class="d">Your best power for every duration in a ride, an FTP estimate, and how hard the ride was relative to your FTP.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;What&#x27;s my FTP estimate from this ride, and how long was I in each zone?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span></div></div>
-    <div><h4>What you get</h4><ul><li>Best power from 5 seconds to 60 minutes</li><li>FTP estimate from your best 20 minutes</li><li>Normalized Power, intensity factor, TSS</li><li>Time in Coggan power zones</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/power-profile.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/cycling/power-profile/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill power-profile</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="cycling-training-load">
-  <summary><div class="t"><h3>Training load</h3><code>cycling-training-load</code></div><p class="d">Tracks fitness, fatigue and form over weeks, so you can see whether you&#x27;re building, carrying fatigue or fresh for an event.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;With FTP 250, am I fresh for Sunday&#x27;s race?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>TSS per ride and per week</li><li>Fitness (42-day) and fatigue (7-day) load</li><li>Form: fitness minus fatigue</li><li>Ramp rate: how fast fitness is building</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-training-load.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/cycling/cycling-training-load/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill cycling-training-load</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="indoor-workout-check">
-  <summary><div class="t"><h3>Indoor workout check</h3><code>indoor-workout-check</code></div><p class="d">Lays your planned workout over what you actually rode, step by step, and shows whether you held each target.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;Plan was 4x(5:00 @280W, 3:00 @140W). Did I hold it?&rdquo;</p><div class="chips"><span>Files</span><span>Strava</span><span>Screenshots and photos</span><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>Each step&#x27;s target vs actual power or heart rate</li><li>Time in the target range for each step</li><li>Steps on target out of the total</li><li>Fade across the hard efforts</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/indoor-workout-check.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/cycling/indoor-workout-check/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill indoor-workout-check</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
-<details id="cycling-calculators">
-  <summary><div class="t"><h3>Calculators</h3><code>cycling-calculators</code></div><p class="d">Quick cycling numbers with published formulas, each named in the answer.</p><span class="plus" aria-hidden="true">+</span></summary>
-  <div class="body">
-    <div><h4>Ask it</h4><p class="ask">&ldquo;My 20-minute test was 270 W at 72 kg. What are my zones?&rdquo;</p><div class="chips"><span>Text</span></div></div>
-    <div><h4>What you get</h4><ul><li>FTP from a 20-minute, 8-minute, 60-minute or ramp test</li><li>Coggan power zones with W/kg</li><li>TSS from duration, Normalized Power and FTP</li><li>Speed conversion, sweat rate</li></ul></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-calculators.zip">Download zip</a><a class="btn" href="https://github.com/PietroPavesi/athlete-skills/blob/main/skills/cycling/cycling-calculators/SKILL.md">SKILL.md</a><div class="cmd"><code>npx skills add PietroPavesi/athlete-skills --skill cycling-calculators</code><button type="button" data-copy>Copy</button></div></div>
-  </div>
-</details>
+  <p class="lede">Pick a skill to see every tool inside it, an example question and a direct download.</p>
+  <div class="sgrid">
+<a class="scard" href="ride-review/index.html">
+  <span class="num">01</span>
+  <h3>Ride review</h3><p>The whole ride at a glance.</p>
+  <ul class="caps"><li>Ride summary</li><li>Terrain split</li><li>Coasting</li><li>Cadence</li><li>Variability index</li></ul>
+  <span class="go">5 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="climb-analysis/index.html">
+  <span class="num">02</span>
+  <h3>Climb analysis</h3><p>Every climb in a ride, and how you paced it.</p>
+  <ul class="caps"><li>Climb finder</li><li>VAM</li><li>Power and W/kg</li><li>Pacing halves</li><li>Climb compare</li></ul>
+  <span class="go">5 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="power-profile/index.html">
+  <span class="num">03</span>
+  <h3>Power profile</h3><p>Your best power for every duration, and your FTP.</p>
+  <ul class="caps"><li>Power curve</li><li>FTP estimate</li><li>NP, IF and TSS</li><li>Power zones</li></ul>
+  <span class="go">4 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="cycling-training-load/index.html">
+  <span class="num">04</span>
+  <h3>Training load</h3><p>Fitness, fatigue and form over weeks.</p>
+  <ul class="caps"><li>Weekly TSS</li><li>Fitness (CTL)</li><li>Fatigue (ATL)</li><li>Form (TSB)</li><li>Ramp rate</li></ul>
+  <span class="go">5 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="indoor-workout-check/index.html">
+  <span class="num">05</span>
+  <h3>Indoor workout check</h3><p>Your planned workout laid over what you rode.</p>
+  <ul class="caps"><li>Step check</li><li>Time in range</li><li>Score</li><li>Fade</li></ul>
+  <span class="go">4 tools &middot; Open &rarr;</span>
+</a>
+<a class="scard" href="cycling-calculators/index.html">
+  <span class="num">06</span>
+  <h3>Calculators</h3><p>Quick cycling numbers, each with its formula named.</p>
+  <ul class="caps"><li>FTP from a test</li><li>Power zones</li><li>TSS</li><li>Speed and pace</li><li>Sweat rate</li></ul>
+  <span class="go">5 tools &middot; Open &rarr;</span>
+</a>
 </div>
 </div></section>
 <section><div class="wrap">

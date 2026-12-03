@@ -123,7 +123,7 @@ def _story(i, sport, title, skill, who, shares, asks, gets):
     <p class="sub">{who}</p>
     <div class="pills">{chips}</div>
     <dl><dt>Shares</dt><dd>{shares}</dd><dt>Asks</dt><dd>&ldquo;{asks}&rdquo;</dd><dt>Gets</dt><dd>{gets}</dd></dl>
-    <a class="go" href="../{_sp[sport]}/index.html#{skill}">Open <code>{skill}</code> &rarr;</a>
+    <a class="go" href="../{_sp[sport]}/{skill}/index.html">Open <code>{skill}</code> &rarr;</a>
   </div>
 </article>"""
 
