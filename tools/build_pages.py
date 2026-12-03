@@ -4,6 +4,7 @@
 Run: python tools/build_pages.py
 """
 import html
+import re
 import os
 import sys
 
@@ -160,7 +161,7 @@ def skill_grid(sport, skills, pre=""):
         chips = "".join(f"<li>{esc(n)}</li>" for n, _ in k["caps"])
         out.append(f"""<a class="scard" href="{pre}{code}/index.html">
   <span class="num">{i + 1:02d}</span>
-  <h3>{esc(title)}</h3><p>{esc(k['tagline'])}</p>
+  <h3>{esc(title)}</h3><p class="hook">{esc(k['hook'])}</p><p>{esc(k['tagline'])}</p>
   <ul class="caps">{chips}</ul>
   <span class="go">{len(k['caps'])} tools &middot; Open &rarr;</span>
 </a>""")
@@ -198,7 +199,7 @@ def skill_page(p, idx):
     k = SKILLS[code]
     tiles = "".join(f'<div class="tile"><span class="num">{i + 1:02d}</span><h3>{esc(n)}</h3><p>{esc(t)}</p></div>'
                     for i, (n, t) in enumerate(k["caps"]))
-    others = "".join(f'<a href="../{c}/index.html"><span>{esc(t)}</span><small>{esc(SKILLS[c]["tagline"])}</small></a>'
+    others = "".join(f'<a href="../{c}/index.html"><span>{esc(t)}</span><small>{esc(SKILLS[c]["hook"])}</small></a>'
                      for c, t, *_ in skills if c != code)
     o = [head(f"{title}: {p['name']} | Athlete Skills", f"{p['name']} {title.lower()}: {what}", "../../", f"{sp}/{code}/"),
          header("../../", sp)]
@@ -206,6 +207,7 @@ def skill_page(p, idx):
 {hero_art("../../", sp)}<div class="wrap">
   <div class="coord"><span><b>00 // <a href="../index.html">{esc(p['name'].upper())}</a></b> &nbsp;/ {esc(title)}</span><span class="hide-s">Athlete data. AI skills.</span></div>
   <h1>{esc(title)}</h1>
+  <p class="hook big">{esc(k['hook'])}</p>
   <p class="lede">{esc(what)}</p>
   {install_skill(sp, code, title)}
 </div></section>
@@ -332,22 +334,27 @@ def home():
     return "".join(o)
 
 
+GH_LINK = re.compile(r'(<a\b[^>]*?href="https://github\.com[^"]*")(?![^>]*target=)')
+
+
+def write(path, html_text):
+    """Write a page; every GitHub link opens in a new tab."""
+    with open(path, "w") as f:
+        f.write(GH_LINK.sub(r'\1 target="_blank" rel="noopener"', html_text))
+
+
 if __name__ == "__main__":
-    with open(os.path.join(ROOT, "index.html"), "w") as f:
-        f.write(home())
+    write(os.path.join(ROOT, "index.html"), home())
     print("wrote index.html")
     for pg in PAGES:
         os.makedirs(os.path.join(ROOT, pg["slug"]), exist_ok=True)
-        with open(os.path.join(ROOT, pg["slug"], "index.html"), "w") as f:
-            f.write(extra_page(pg))
+        write(os.path.join(ROOT, pg["slug"], "index.html"), extra_page(pg))
         print("wrote", pg["slug"] + "/index.html")
     for p in SPORTS:
         os.makedirs(os.path.join(ROOT, p["slug"]), exist_ok=True)
-        with open(os.path.join(ROOT, p["slug"], "index.html"), "w") as f:
-            f.write(sport_page(p))
+        write(os.path.join(ROOT, p["slug"], "index.html"), sport_page(p))
         print("wrote", p["slug"] + "/index.html")
         for i, sk in enumerate(DETAILS[p["slug"]]):
             d = os.path.join(ROOT, p["slug"], sk[0])
             os.makedirs(d, exist_ok=True)
-            with open(os.path.join(d, "index.html"), "w") as f:
-                f.write(skill_page(p, i))
+            write(os.path.join(d, "index.html"), skill_page(p, i))
