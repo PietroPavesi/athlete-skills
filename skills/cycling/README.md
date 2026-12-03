@@ -6,7 +6,7 @@ Athlete Skills: Cycling is a set of [Agent Skills](https://agentskills.io) for A
 
 It is built for one rider looking at their own data. It is not a coaching platform and it does not give medical advice.
 
-> Status: early. Every skill below has working scripts tested on synthetic data (v0.2). Real-world files from more devices will shake out edge cases: please open an issue if something looks wrong.
+> Status: early. Every skill below has working scripts tested on synthetic data (v0.3). Each skill has its own page on the [website](https://pietropavesi.github.io/athlete-skills/cycling/). Real-world files from more devices will shake out edge cases: please open an issue if something looks wrong.
 
 ## How it works
 
@@ -19,12 +19,12 @@ It is built for one rider looking at their own data. It is not a coaching platfo
 
 | Skill | What it answers | Download |
 |---|---|---|
-| `ride-review` | How did this ride go? Distance, moving time, speed, elevation, time and effort on climbs, flats and descents, coasting vs pedalling, cadence | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/ride-review.zip) |
-| `climb-analysis` | How did I ride the climbs? Detects each climb (length, gain, average and max grade), time, VAM, power and W/kg, first-half vs second-half pacing, and the same climbs across rides | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/climb-analysis.zip) |
-| `power-profile` | What can I hold, and what's my FTP? Best power from 5 seconds to 60 minutes, FTP estimate, Normalized Power, variability, intensity factor, TSS, time in power zones | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/power-profile.zip) |
-| `cycling-training-load` | Am I fresh or tired? TSS per ride, weekly load, fitness, fatigue and form (42-day and 7-day weighted load), ramp rate | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-training-load.zip) |
-| `indoor-workout-check` | Did I do the workout as planned? Each step's target vs actual power or heart rate, time in range, steps on target, fade across efforts | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/indoor-workout-check.zip) |
-| `cycling-calculators` | Quick numbers: FTP from a 20-minute, 8-minute, 60-minute or ramp test, power zones with W/kg, TSS, speed conversion, sweat rate | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-calculators.zip) |
+| [`ride-review`](https://pietropavesi.github.io/athlete-skills/cycling/ride-review/) | How did this ride go? Distance, moving time, speed, elevation, time and effort on climbs, flats and descents, coasting vs pedalling, cadence | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/ride-review.zip) |
+| [`climb-analysis`](https://pietropavesi.github.io/athlete-skills/cycling/climb-analysis/) | How did I ride the climbs? Detects each climb (length, gain, average and max grade), time, VAM, power and W/kg, first-half vs second-half pacing, and the same climbs across rides | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/climb-analysis.zip) |
+| [`power-profile`](https://pietropavesi.github.io/athlete-skills/cycling/power-profile/) | What can I hold, and what's my FTP? Best power from 5 seconds to 60 minutes, FTP estimate, Normalized Power, variability, intensity factor, TSS, time in power zones | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/power-profile.zip) |
+| [`cycling-training-load`](https://pietropavesi.github.io/athlete-skills/cycling/cycling-training-load/) | Am I fresh or tired? TSS per ride, weekly load, fitness, fatigue and form (42-day and 7-day weighted load), ramp rate | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-training-load.zip) |
+| [`indoor-workout-check`](https://pietropavesi.github.io/athlete-skills/cycling/indoor-workout-check/) | Did I do the workout as planned? Each step's target vs actual power or heart rate, time in range, steps on target, fade across efforts | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/indoor-workout-check.zip) |
+| [`cycling-calculators`](https://pietropavesi.github.io/athlete-skills/cycling/cycling-calculators/) | Quick numbers: FTP from a 20-minute, 8-minute, 60-minute or ramp test, power zones with W/kg, TSS, speed conversion, sweat rate | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-calculators.zip) |
 
 ## What you can give it
 
@@ -46,7 +46,7 @@ Screenshots and text give fewer details than a file. The assistant tells you whi
 ```
 This installs only the cycling skills. From a terminal: `claude plugin marketplace add PietroPavesi/athlete-skills`, then `claude plugin install cycling@athlete-skills`.
 
-**Claude apps (claude.ai, desktop):** download one skill's zip (links in the table above, or the [latest release](https://github.com/PietroPavesi/athlete-skills/releases/latest)) and upload it under Settings > Capabilities > Skills. Code execution must be on. Or add `PietroPavesi/athlete-skills` as a plugin marketplace under Customize > Plugins.
+**Claude apps (claude.ai, desktop):** download one skill's zip (links in the table above, or the [latest release](https://github.com/PietroPavesi/athlete-skills/releases/latest); [cycling-skills.zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/cycling-skills.zip) holds them all, but the app takes one skill zip at a time) and upload it under Settings > Capabilities > Skills. Code execution must be on. Or add `PietroPavesi/athlete-skills` as a plugin marketplace under Customize > Plugins.
 
 **Other coding agents** (through the open-source [skills CLI](https://github.com/vercel-labs/skills) from Vercel Labs, Node.js 22 or later):
 ```

@@ -6,7 +6,7 @@ Athlete Skills: Running is a set of [Agent Skills](https://agentskills.io) for A
 
 It is built for one athlete looking at their own data. It is not a coaching platform and it does not give medical advice.
 
-> Status: early. Every skill below has working scripts tested on synthetic data (v0.2). Real-world files from more devices will shake out edge cases: please open an issue if something looks wrong.
+> Status: early. Every skill below has working scripts tested on synthetic data (v0.3). Each skill has its own page on the [website](https://pietropavesi.github.io/athlete-skills/running/). Real-world files from more devices will shake out edge cases: please open an issue if something looks wrong.
 
 ## How it works
 
@@ -19,12 +19,12 @@ It is built for one athlete looking at their own data. It is not a coaching plat
 
 | Skill | What it answers | Download |
 |---|---|---|
-| `running-session-review` | How did this run go? Splits, moving vs elapsed time, pacing score, grade-adjusted pace, heart-rate drift (aerobic decoupling), best efforts inside the run, cadence | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-session-review.zip) |
-| `running-intervals` | Did I hit my reps? Finds work and recovery blocks, rep pace and consistency, fade, heart-rate recovery, and checks each step against your planned workout ("6x(800m @3:45/km, 90s jog)") | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-intervals.zip) |
-| `running-training-load` | How is my training going? Weekly distance, time and load, 7-day vs 4-week load ratio, monotony, pace and efficiency trends over weeks | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-training-load.zip) |
-| `running-threshold` | What is my threshold pace right now? Critical speed from your best efforts in files, or from two or more race results, plus VDOT | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-threshold.zip) |
-| `running-race-review` | What happened in my race? Result vs goal, time ahead or behind even goal pace at every split, halves, pace and heart rate by quarter, fade, stops | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-race-review.zip) |
-| `running-calculators` | Quick what-ifs: pace and speed conversion, finish times, race prediction (Riegel), critical speed, VDOT, heart-rate zones, pace-based training stress, sweat rate | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-calculators.zip) |
+| [`running-session-review`](https://pietropavesi.github.io/athlete-skills/running/running-session-review/) | How did this run go? Splits, moving vs elapsed time, pacing score, grade-adjusted pace, heart-rate drift (aerobic decoupling), best efforts inside the run, cadence | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-session-review.zip) |
+| [`running-intervals`](https://pietropavesi.github.io/athlete-skills/running/running-intervals/) | Did I hit my reps? Finds work and recovery blocks, rep pace and consistency, fade, heart-rate recovery, and checks each step against your planned workout ("6x(800m @3:45/km, 90s jog)") | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-intervals.zip) |
+| [`running-training-load`](https://pietropavesi.github.io/athlete-skills/running/running-training-load/) | How is my training going? Weekly distance, time and load, 7-day vs 4-week load ratio, monotony, pace and efficiency trends over weeks | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-training-load.zip) |
+| [`running-threshold`](https://pietropavesi.github.io/athlete-skills/running/running-threshold/) | What is my threshold pace right now? Critical speed from your best efforts in files, or from two or more race results, plus VDOT | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-threshold.zip) |
+| [`running-race-review`](https://pietropavesi.github.io/athlete-skills/running/running-race-review/) | What happened in my race? Result vs goal, time ahead or behind even goal pace at every split, halves, pace and heart rate by quarter, fade, stops | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-race-review.zip) |
+| [`running-calculators`](https://pietropavesi.github.io/athlete-skills/running/running-calculators/) | Quick what-ifs: pace and speed conversion, finish times, race prediction (Riegel), critical speed, VDOT, heart-rate zones, pace-based training stress, sweat rate | [zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-calculators.zip) |
 
 ## What you can give it
 
@@ -46,7 +46,7 @@ Screenshots and text give fewer details than a file. The assistant tells you whi
 ```
 This installs only the running skills. From a terminal: `claude plugin marketplace add PietroPavesi/athlete-skills`, then `claude plugin install running@athlete-skills`.
 
-**Claude apps (claude.ai, desktop):** download one skill's zip (links in the table above, or the [latest release](https://github.com/PietroPavesi/athlete-skills/releases/latest)) and upload it under Settings > Capabilities > Skills. Code execution must be on. Or add `PietroPavesi/athlete-skills` as a plugin marketplace under Customize > Plugins.
+**Claude apps (claude.ai, desktop):** download one skill's zip (links in the table above, or the [latest release](https://github.com/PietroPavesi/athlete-skills/releases/latest); [running-skills.zip](https://github.com/PietroPavesi/athlete-skills/releases/latest/download/running-skills.zip) holds them all, but the app takes one skill zip at a time) and upload it under Settings > Capabilities > Skills. Code execution must be on. Or add `PietroPavesi/athlete-skills` as a plugin marketplace under Customize > Plugins.
 
 **Other coding agents** (through the open-source [skills CLI](https://github.com/vercel-labs/skills) from Vercel Labs, Node.js 22 or later):
 ```
