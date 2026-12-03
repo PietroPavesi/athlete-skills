@@ -9,19 +9,19 @@
       "name": "running",
       "source": "./skills/running",
       "description": "Running analysis skills for your own data: session review, intervals and plan vs actual, training load, threshold pace, race review, calculators.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "name": "cycling",
       "source": "./skills/cycling",
       "description": "Cycling analysis skills for your own data: ride review, climbs, power profile, training load, indoor workout check, calculators.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "name": "hyrox-format",
       "source": "./skills/hyrox-format",
       "description": "Hyrox-format race skills for your own data: race review, sim progress, race pacing plan, station sessions.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     }
   ]
 }

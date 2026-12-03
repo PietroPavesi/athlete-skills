@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build dist/<skill>.zip for every skill (skill folder at the zip root, as Claude's upload expects)."""
+"""Build dist/<skill>.zip for every skill (skill folder at the zip root, as Claude's upload expects),
+plus dist/<sport>-skills.zip per sport and dist/athlete-skills-all.zip with every skill zip."""
 import os
 import subprocess
 import sys
@@ -13,6 +14,7 @@ def main():
     dist = os.path.join(ROOT, "dist")
     os.makedirs(dist, exist_ok=True)
     skills_root = os.path.join(ROOT, "skills")
+    all_names = []
     for sport in sorted(os.listdir(skills_root)):
         sdir = os.path.join(skills_root, sport)
         if not os.path.isdir(sdir):
@@ -37,6 +39,13 @@ def main():
             for n in names:
                 z.write(os.path.join(dist, f"{n}.zip"), f"{sport}-skills/{n}.zip")
         print("built", os.path.relpath(bundle, ROOT))
+        all_names.extend((sport, n) for n in names)
+    # one download with every skill zip of every sport
+    full = os.path.join(dist, "athlete-skills-all.zip")
+    with zipfile.ZipFile(full, "w", zipfile.ZIP_DEFLATED) as z:
+        for sport, n in all_names:
+            z.write(os.path.join(dist, f"{n}.zip"), f"athlete-skills/{sport}/{n}.zip")
+    print("built", os.path.relpath(full, ROOT))
 
 
 if __name__ == "__main__":

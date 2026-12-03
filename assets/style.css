@@ -358,3 +358,12 @@ header nav{align-items:center;overflow:visible;-webkit-mask-image:none;mask-imag
 section{scroll-margin-top:72px}
 .menu .drop .show-m{display:none}
 @media (max-width:820px){.menu .drop .show-m{display:block;border-top:1px solid var(--line);border-radius:0}.menu .drop .show-m~.show-m{border-top:0}}
+.menu.dl summary.nbtn::after{border-color:#fff}
+.menu.dl .drop{left:auto;right:0;min-width:260px}
+.menu.dl .drop a{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.menu.dl .drop b{color:var(--ink);font-weight:600}
+.menu.dl .drop small{color:var(--soft);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.menu.dl .drop p{margin:6px 0 2px;padding:10px 10px 4px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--soft)}
+@media (max-width:520px){.menu.dl .drop{right:-50px;min-width:250px}}
+header{z-index:100}
+.menu .drop{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
